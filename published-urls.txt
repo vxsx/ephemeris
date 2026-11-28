@@ -69,6 +69,7 @@ https://anthropic.com/research/donating-open-source-petri
 https://anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench
 https://anthropic.com/research/glasswing-initial-update
 https://anthropic.com/research/labor-market-impacts
+https://anthropic.com/research/migrating-api-to-rust
 https://anthropic.com/research/natural-language-autoencoders
 https://anthropic.com/research/teaching-claude-why
 https://anthropic.com/threat-intelligence-report-september-2026
@@ -178,8 +179,10 @@ https://blog.cloudflare.com/realtime-threat-intel-waf-rules
 https://blog.cloudflare.com/revisiting-spectre-attacks-on-workers
 https://blog.cloudflare.com/rollbacks-for-workflows
 https://blog.cloudflare.com/root-ksk-2024-rollover
+https://blog.cloudflare.com/ruby2shell-waf-protection
 https://blog.cloudflare.com/saving-100-tb-of-ram-with-math
 https://blog.cloudflare.com/scaling-security-scans
+https://blog.cloudflare.com/search-for-agents
 https://blog.cloudflare.com/shared-dictionaries
 https://blog.cloudflare.com/smaller-faster-safer-models
 https://blog.cloudflare.com/smart-tiered-cache-for-public-clouds
@@ -225,6 +228,7 @@ https://claude.com/resources/articles/building-agents-when-to-fold-subagents-int
 https://claude.com/resources/articles/claude-duet-safety-privacy-and-security
 https://claude.com/resources/articles/claude-meetings
 https://claude.com/resources/articles/dashboards-and-motion
+https://claude.com/resources/articles/install-as-app
 https://claude.dev/blog/automating-eval-design-and-hillclimbing
 https://claude.dev/blog/solving-code-review-at-anthropic
 https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
@@ -258,6 +262,7 @@ https://deeplearning.ai/the-batch/issue-366
 https://deeplearning.ai/the-batch/issue-368
 https://deeplearning.ai/the-batch/issue-369
 https://deeplearning.ai/the-batch/issue-379
+https://deeplearning.ai/the-batch/issue-381
 https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots
 https://deepswe.datacurve.ai/blog
 https://developers.googleblog.com/build-agentic-full-stack-apps-with-genkit
@@ -285,6 +290,7 @@ https://fly.io/blog/building-agents-that-dont-break-themselves
 https://fly.io/blog/code-and-let-live
 https://fly.io/blog/design-and-implementation
 https://fly.io/blog/everyone-write-an-agent
+https://fly.io/blog/holding-the-door-for-agents
 https://fly.io/blog/litestream-vfs
 https://fly.io/blog/litestream-writable-vfs
 https://fly.io/blog/petsem
@@ -360,6 +366,7 @@ https://github.com/DenisSergeevitch/genternet-chrome
 https://github.com/DenisSergeevitch/pole-chudes-2
 https://github.com/DenisSergeevitch/UFO-USA
 https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md
+https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0
 https://github.com/heygen-com/hyperframes
 https://github.com/ibragim-bad/evals-from-sessions
 https://github.com/JetBrains/benjamin-plus-skill
@@ -439,6 +446,7 @@ https://kino.ai/changelog
 https://krea.ai/
 https://krea.ai/app
 https://krea.ai/blog/krea-2-technical-report
+https://leanprover-community.github.io/blog/posts/riemann-hypothesis
 https://lucumr.pocoo.org/2026/6/23/the-coming-loop
 https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models
 https://marktechpost.com/2026/06/27/deepseek-releases-dspark-a-speculative-decoding-framework-that-accelerates-deepseek-v4-per-user-generation-60-85-over-mtp-1
@@ -658,6 +666,7 @@ https://sentry.io/blog/nextjs-export-traces-opentelemetry
 https://sentry.io/blog/nextjs-supabase-observability
 https://sentry.io/blog/otel-spans-errors-sentry-trace
 https://sentry.io/blog/performance-wins-traces-coding-agent
+https://sentry.io/blog/quadratic-webhook-autoscaler-ceiling
 https://sentry.io/blog/scaling-observability-for-multi-agent-ai-systems
 https://sentry.io/blog/seer-agent-page-context
 https://sentry.io/blog/sentry-opentelemetry-work-together
@@ -762,6 +771,7 @@ https://vercel.com/blog/how-we-cut-cdn-metadata-lookup-latency-by-91-percent
 https://vercel.com/blog/how-we-migrated-the-database-behind-every-vercel-build
 https://vercel.com/blog/how-zo-computer-improved-ai-reliability-20x-on-vercel
 https://vercel.com/blog/introducing-agent-plugins
+https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway
 https://vercel.com/blog/introducing-deepsec-find-and-fix-vulnerabilities-in-your-code-base
 https://vercel.com/blog/introducing-eve
 https://vercel.com/blog/introducing-run

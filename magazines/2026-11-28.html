@@ -1,0 +1,1127 @@
+<!doctype html>
+<!--
+  Ephemeris · Issue 131 · Saturday 28 November 2026
+  Built on scaffold.html (locked structural baseline). Surface overrides only.
+
+  Cover  · G — single-word mood ("VERIFIED.")
+  s01 · MUSEUM PLACARD   · Lean FRO / Mathlib — Riemann Hypothesis
+  s02 · TERMINAL         · Anthropic — Messages API to Rust
+  s03 · SPREADSHEET      · Sentry — autoscaler at its ceiling
+  s04 · NEON             · Cloudflare — Search for Agents
+  s05 · PASTEL ROSE      · Anthropic — install artifacts as apps
+  s06 · NEO-BRUTALIST    · Cloudflare — ruby2shell
+  s07 · CLASSIFIED       · Vercel — Audited ZDR
+  s08 · MEMO / AIRGRAM   · Fly.io — auth.md and HTTP 402
+  s09 · MIDNIGHT         · The Batch — Gemini 4 Hydrogen + Orchestrator
+  s10 · NEWSPRINT        · ggml-org — llama.cpp 1.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ephemeris · Issue 131 · 28 November 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ═══════════════════════════════════════════════════════════════════
+     LOCKED BASELINE — copied from scaffold.html. Don't touch.
+     ═══════════════════════════════════════════════════════════════════ */
+
+  :root {
+    --serif: "Fraunces", ui-serif, Georgia, serif;
+    --sans:  "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.55;
+    background: #0b0b0b;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    overflow-wrap: break-word;
+    margin: 0;
+  }
+  img { max-width: 100%; display: block; }
+
+  .spread {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(72px, 6vw, 100px) clamp(24px, 6vw, 120px) clamp(56px, 5vw, 80px);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(28px, 3vw, 48px);
+    isolation: isolate;
+  }
+  .spread > .folio,
+  .spread > .main,
+  .spread > .cta { position: relative; z-index: 1; }
+
+  .spread > .decor {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .spread > .folio {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    flex-wrap: wrap;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .folio a.home { color: inherit; text-decoration: none; }
+  .folio a.home:hover { text-decoration: underline; }
+
+  .spread > .main {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(18px, 2vw, 28px);
+    justify-content: safe center;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .spread > .main > * { max-width: 100%; }
+
+  .spread > .cta { align-self: start; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    opacity: 0.9;
+  }
+
+  .hed {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(48px, 7vw, 108px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    padding-bottom: 0.12em;
+    word-break: break-word;
+  }
+
+  .lede {
+    font-family: var(--serif);
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.45;
+    max-width: 50ch;
+    margin: 0;
+  }
+
+  .figure { width: 100%; }
+
+  .read-on {
+    display: inline-block;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    border: 2px solid currentColor;
+    text-decoration: none;
+    color: currentColor;
+    --flip: #0b0b0b;
+  }
+  @media (hover: hover) {
+    .spread .read-on:hover { background: currentColor; }
+    .spread .read-on:hover span { color: var(--flip); }
+  }
+
+  @media (max-width: 800px) {
+    .spread {
+      padding: max(44px, env(safe-area-inset-top) + 20px)
+               22px
+               max(40px, env(safe-area-inset-bottom) + 20px);
+      gap: 24px;
+    }
+    .hed    { font-size: clamp(36px, 9vw, 58px); line-height: 1.05; }
+    .lede   { font-size: 18px; line-height: 1.5; }
+    .tag    { font-size: 11px; letter-spacing: 0.18em; }
+    .read-on { font-size: 13px; padding: 12px 18px; }
+  }
+
+  .spread.centered > .main         { align-items: center; text-align: center; }
+  .spread.centered > .main .figure { display: flex; justify-content: center; }
+  .spread.centered > .main .figure > * { margin-inline: auto; }
+  .spread.centered > .cta          { justify-self: center; }
+  .spread.centered > .folio        { justify-content: center; }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     THEME OVERRIDES — surface only.
+     ═══════════════════════════════════════════════════════════════════ */
+
+  code { font-family: var(--mono); font-size: 0.9em; }
+
+  /* ═══ COVER · G — single-word mood · paper, ink, one vermilion stop ═══ */
+  .cover { background: #ebe5d6; color: #141414; }
+  .cover .kicker {
+    display: flex; flex-wrap: wrap; gap: 6px 22px;
+    margin: 0;
+    font-family: var(--sans); font-weight: 600; font-size: 16px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .cover .kicker b { font-family: var(--serif); font-weight: 800; font-style: italic; letter-spacing: 0; text-transform: none; font-size: 20px; }
+  .cover .word {
+    font-family: var(--sans);
+    font-weight: 900;
+    font-size: clamp(52px, 15.5vw, 270px);
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+    margin: 0;
+    padding-bottom: 0.06em;
+    color: #141414;
+  }
+  .cover .word .dot { color: #d92f1d; letter-spacing: normal; }
+  .cover .dek {
+    font-family: var(--serif);
+    font-style: italic;
+    font-variation-settings: "opsz" 48, "SOFT" 60;
+    font-size: clamp(22px, 2.1vw, 31px);
+    line-height: 1.32;
+    max-width: 38ch;
+    margin: 0;
+  }
+  .cover .toc {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 40px;
+    padding-top: 20px;
+    border-top: 3px solid #141414;
+    width: 100%;
+    font-size: 18px;
+  }
+  .cover .toc a {
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    text-decoration: none; color: inherit;
+    padding: 8px 0;
+    border-bottom: 1px dotted rgba(0,0,0,0.3);
+  }
+  .cover .toc a:hover > span:first-child { text-decoration: underline; }
+  .cover .toc a > span:first-child { flex: 1 1 auto; min-width: 0; }
+  .cover .toc a > span:last-child  { flex: 0 0 auto; font-size: 0.85em; opacity: 0.7; }
+  .cover .toc .num {
+    font-family: var(--sans); font-weight: 900;
+    color: #d92f1d; margin-right: 10px;
+  }
+  .cover .decor .stamp {
+    position: absolute;
+    right: 2vw; top: clamp(300px, 28vw, 460px);
+    width: clamp(200px, 19.5vw, 340px); height: auto;
+    transform: rotate(-12deg);
+    opacity: 0.22;
+  }
+  @media (max-width: 800px) {
+    .cover .toc { grid-template-columns: 1fr; gap: 0; }
+    .cover .word { font-size: 19vw; }
+    .cover .decor .stamp { top: auto; bottom: 1%; right: -20vw; width: 60vw; opacity: 0.12; }
+  }
+
+  /* ═══ s01 · MUSEUM PLACARD · Lean FRO / Mathlib — Riemann ═══ */
+  .s01 { background: #f3efe4; color: #2f3220; }
+  .s01 .tag {
+    font-family: var(--serif); font-size: 17px; letter-spacing: 0.16em;
+    text-transform: none; font-variant-caps: all-small-caps;
+    border: none; border-radius: 0;
+    border-top: 1px solid currentColor; border-bottom: 1px solid currentColor;
+    padding: 6px 20px 8px;
+  }
+  .s01 .hed {
+    font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+    font-size: clamp(52px, 7.2vw, 116px);
+    letter-spacing: -0.02em;
+  }
+  .s01 .hed em {
+    font-style: italic; color: #6a6d2c;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  .s01 .lede { font-variation-settings: "opsz" 24; max-width: 46ch; }
+  .s01 .placard {
+    width: 100%; max-width: 680px;
+    text-align: left;
+    border-top: 2px solid #2f3220;
+    border-bottom: 1px solid #2f3220;
+    margin: 0;
+    padding: 6px 0;
+  }
+  .s01 .placard > div {
+    display: grid;
+    grid-template-columns: 9.5em minmax(0, 1fr);
+    gap: 4px 24px;
+    padding: 14px 4px;
+  }
+  .s01 .placard > div + div { border-top: 1px solid rgba(47,50,32,0.28); }
+  .s01 .placard dt {
+    font-family: var(--serif); font-size: 17px; letter-spacing: 0.12em;
+    font-variant-caps: all-small-caps; color: #6a6d2c;
+    padding-top: 2px;
+  }
+  .s01 .placard dd {
+    margin: 0;
+    font-family: var(--serif); font-size: 19px; line-height: 1.45;
+    font-variation-settings: "opsz" 18;
+  }
+  .s01 .placard dd i { font-variation-settings: "opsz" 18, "SOFT" 100; }
+  .s01 .read-on { color: #2f3220; --flip: #f3efe4; font-family: var(--serif); letter-spacing: 0.14em; }
+  .s01 .decor .half {
+    position: absolute;
+    right: -4vw; bottom: -20vw;
+    font-family: var(--serif); font-style: italic; font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    font-size: 62vw; line-height: 1;
+    color: rgba(47,50,32,0.06);
+  }
+  .s01 .decor .frame {
+    position: absolute; inset: 22px;
+    border: 1px solid rgba(47,50,32,0.25);
+    outline: 1px solid rgba(47,50,32,0.12); outline-offset: 6px;
+  }
+
+  /* ═══ s02 · TERMINAL · Anthropic — Python to Rust ═══ */
+  .s02 { background: #050805; color: #4dff7a; }
+  .s02 .folio { font-family: var(--mono); letter-spacing: 0.08em; }
+  .s02 .tag {
+    font-family: var(--mono); font-size: 14px; letter-spacing: 0.1em;
+    border-radius: 0; border-color: #4dff7a;
+  }
+  .s02 .hed {
+    font-family: var(--mono); font-weight: 600;
+    font-size: clamp(40px, 5.2vw, 86px);
+    line-height: 1.1; letter-spacing: -0.045em;
+    text-shadow: 0 0 1px #4dff7a;
+  }
+  .s02 .hed .inv {
+    background: #4dff7a; color: #050805; text-shadow: none;
+    padding: 0 0.12em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .s02 .lede {
+    font-family: var(--mono); font-size: 19px; line-height: 1.6;
+    color: #b8ffc8; max-width: 62ch;
+  }
+  .s02 .term {
+    margin: 0;
+    max-width: 860px;
+    border: 1px solid #1f7a3a;
+    background: #071407;
+    padding: 22px 26px;
+    font-family: var(--mono); font-size: 17px; line-height: 1.6;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+    color: #9dffb5;
+  }
+  .s02 .term .p { color: #4dff7a; }
+  .s02 .term .c { color: #3f9f5a; }
+  .s02 .term .b { color: #4dff7a; }
+  .s02 .term .r { color: #eaffef; }
+  .s02 .read-on { color: #4dff7a; --flip: #050805; font-family: var(--mono); }
+  .s02 .decor {
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 3px, rgba(77,255,122,0.05) 3px 4px),
+      radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,0.55) 100%);
+  }
+  .s02 .decor .ghost {
+    position: absolute; right: -2vw; bottom: -6vw;
+    font-family: var(--mono); font-weight: 600; font-size: 30vw; line-height: 1;
+    color: rgba(77,255,122,0.05); letter-spacing: -0.06em;
+  }
+
+  /* ═══ s03 · SPREADSHEET · Sentry — the autoscaler ═══ */
+  .s03 { background: #ededea; color: #22252a; }
+  .s03 .tag {
+    font-family: var(--mono); font-size: 14px; letter-spacing: 0.06em;
+    text-transform: none; border-radius: 0;
+    background: #22252a; color: #ededea; border-color: #22252a;
+  }
+  .s03 .hed {
+    font-family: var(--sans); font-weight: 700;
+    font-size: clamp(46px, 6.4vw, 102px);
+    letter-spacing: -0.04em; line-height: 1.02;
+  }
+  .s03 .hed mark {
+    background: #c8f0d1; color: #0f5a26;
+    outline: 3px solid #1a7f37; outline-offset: -1px;
+    padding: 0 0.1em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .s03 .lede { font-family: var(--sans); font-size: clamp(19px, 1.5vw, 22px); line-height: 1.55; max-width: 60ch; color: #3a3e45; }
+  .s03 .sheet {
+    width: 100%; max-width: 1060px;
+    border-collapse: collapse;
+    font-family: var(--mono); font-size: 16px; line-height: 1.45;
+    background: #fbfbf8;
+  }
+  .s03 .sheet th, .s03 .sheet td {
+    border: 1px solid #bdbdb4;
+    padding: 12px 18px;
+    text-align: left; vertical-align: top;
+  }
+  .s03 .sheet thead th {
+    background: #dcdcd5; font-weight: 600; color: #52565e;
+    font-size: 16px;
+  }
+  .s03 .sheet .rn {
+    background: #dcdcd5; color: #6b6f76; text-align: center; width: 3em;
+  }
+  .s03 .sheet tr.sum td { background: #eef9f0; font-weight: 600; }
+  .s03 .sheet td.hot { background: #c8f0d1; outline: 2px solid #1a7f37; outline-offset: -2px; }
+  .s03 .sheet .lbl { display: none; }
+  .s03 .check {
+    margin: 0; max-width: 72ch;
+    font-family: var(--sans); font-size: 18px; line-height: 1.55;
+    border-left: 4px solid #1a7f37; padding: 4px 0 4px 20px;
+  }
+  .s03 .check b { font-weight: 700; }
+  .s03 .read-on { color: #22252a; --flip: #ededea; border-radius: 0; }
+  .s03 .decor {
+    background-image:
+      linear-gradient(to right, rgba(34,37,42,0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34,37,42,0.07) 1px, transparent 1px);
+    background-size: 128px 40px;
+  }
+
+  /* ═══ s04 · NEON · Cloudflare — Search for Agents ═══ */
+  .s04 { background: #0c0322; color: #f4eeff; }
+  .s04 .tag { color: #00f0d0; border-color: #00f0d0; font-weight: 600; font-size: 13px; }
+  .s04 .hed {
+    font-family: var(--sans); font-weight: 900;
+    font-size: clamp(50px, 7vw, 114px);
+    letter-spacing: -0.045em; line-height: 0.98;
+    color: #ffffff;
+    text-shadow: 4px 4px 0 #ff2bd6, -2px -2px 0 #00f0d0;
+  }
+  .s04 .hed em { font-style: normal; color: #00f0d0; text-shadow: 4px 4px 0 #ff2bd6; }
+  .s04 .lede { font-family: var(--sans); font-size: clamp(19px, 1.5vw, 22px); line-height: 1.55; color: #d8ccff; max-width: 58ch; }
+  .s04 .card {
+    margin: 0; max-width: 940px;
+    border: 2px solid #00f0d0;
+    background: #06011a;
+    box-shadow: 10px 10px 0 #ff2bd6;
+    padding: 22px 26px;
+    font-family: var(--mono); font-size: 16px; line-height: 1.6;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+    color: #e9e3ff;
+    font-variant-ligatures: none;
+  }
+  .s04 .card .k { color: #00f0d0; }
+  .s04 .card .m { color: #ff5ce1; }
+  .s04 .card .d { color: #8f84b8; }
+  .s04 .read-on { color: #00f0d0; --flip: #0c0322; }
+  .s04 .decor .path {
+    position: absolute; left: -2vw; bottom: 3vw;
+    font-family: var(--mono); font-weight: 600;
+    font-size: 11vw; line-height: 1; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 2px rgba(0,240,208,0.28);
+    letter-spacing: -0.04em;
+  }
+  .s04 .decor .bar {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 14px;
+    background: repeating-linear-gradient(to bottom, #ff2bd6 0 40px, #00f0d0 40px 80px);
+  }
+
+  /* ═══ s05 · PASTEL ROSE · Anthropic — Install as app ═══ */
+  .s05 { background: linear-gradient(160deg, #fce8eb 0%, #f6d7e2 48%, #ece0f6 100%); color: #4c2a3c; }
+  .s05 .tag { color: #a04868; border-color: #c98aa1; font-size: 13px; }
+  .s05 .hed {
+    font-weight: 300; font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-size: clamp(56px, 8vw, 130px);
+    letter-spacing: -0.025em; line-height: 1.0;
+    color: #5a2741;
+  }
+  .s05 .hed em {
+    font-style: normal; font-weight: 600; color: #c03f6c;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0;
+  }
+  .s05 .lede { font-variation-settings: "opsz" 24, "SOFT" 80; max-width: 48ch; }
+  .s05 .tiers {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px; max-width: 1080px;
+  }
+  .s05 .tiers > div {
+    background: rgba(255,255,255,0.58);
+    border-radius: 24px;
+    padding: 22px 24px 24px;
+    box-shadow: 0 18px 40px -28px rgba(120,40,80,0.45);
+  }
+  .s05 .tiers .n {
+    display: block;
+    font-family: var(--serif); font-style: italic; font-weight: 300;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    font-size: 52px; line-height: 1; color: #d0668c;
+  }
+  .s05 .tiers h4 { font-family: var(--serif); font-weight: 600; font-size: 21px; margin: 8px 0 6px; }
+  .s05 .tiers p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+  .s05 .note { margin: 14px 0 0; font-family: var(--serif); font-style: italic; font-size: 18px; color: #7b4a62; max-width: 70ch; }
+  .s05 .read-on { color: #a04868; --flip: #fce8eb; border-radius: 999px; }
+  .s05 .decor .blob { position: absolute; border-radius: 50%; filter: blur(40px); }
+  .s05 .decor .b1 { width: 46vw; height: 46vw; right: -12vw; top: 14vw; background: rgba(255,182,206,0.55); }
+  .s05 .decor .b2 { width: 34vw; height: 34vw; left: -10vw; bottom: -10vw; background: rgba(206,178,255,0.45); }
+
+  /* ═══ s06 · NEO-BRUTALIST · Cloudflare — ruby2shell ═══ */
+  .s06 { background: #ffd60a; color: #0a0a0a; }
+  .s06 .folio { opacity: 1; font-weight: 700; }
+  .s06 .tag {
+    font-weight: 800; font-size: 14px; letter-spacing: 0.14em;
+    border-radius: 0; border: 3px solid #0a0a0a;
+    background: #0a0a0a; color: #ffd60a; opacity: 1;
+  }
+  .s06 .hed {
+    font-family: var(--sans); font-weight: 900;
+    font-size: clamp(46px, 6.8vw, 112px);
+    line-height: 1.0; letter-spacing: -0.04em;
+  }
+  .s06 .hed .cut {
+    display: inline-block; line-height: 0.96;
+    background: #0a0a0a; color: #ffd60a;
+    padding: 0 0.12em; margin: 0 0.04em;
+    letter-spacing: normal;
+  }
+  .s06 .lede { font-family: var(--sans); font-weight: 500; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; max-width: 60ch; }
+  .s06 .lede code, .s06 .slab code { font-family: var(--mono); font-size: 0.92em; }
+  .s06 .slab {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 4px solid #0a0a0a;
+    background: #fff;
+    box-shadow: 10px 10px 0 #0a0a0a;
+    max-width: 1000px;
+    margin: 0 10px 10px 0;
+  }
+  .s06 .slab > div { padding: 18px 24px 20px; }
+  .s06 .slab > div:nth-child(2n) { border-left: 4px solid #0a0a0a; }
+  .s06 .slab > div:nth-child(n+3) { border-top: 4px solid #0a0a0a; }
+  .s06 .slab .k {
+    display: block; font-weight: 900; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .s06 .slab .v { font-family: var(--mono); font-size: 18px; line-height: 1.45; }
+  .s06 .read-on {
+    color: #0a0a0a; --flip: #ffd60a; border-width: 3px; font-weight: 800;
+    background: #fff; box-shadow: 6px 6px 0 #0a0a0a;
+  }
+  .s06 .decor .ess {
+    position: absolute; right: -6vw; bottom: -14vw;
+    font-family: var(--sans); font-weight: 900; font-size: 64vw; line-height: 1;
+    color: rgba(0,0,0,0.075);
+  }
+  .s06 .decor .hazard {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 20px;
+    background: repeating-linear-gradient(45deg, #0a0a0a 0 18px, #ffd60a 18px 36px);
+  }
+
+  /* ═══ s07 · CLASSIFIED · Vercel — Audited ZDR ═══ */
+  .s07 { background: #0e0b0b; color: #eee5e5; }
+  .s07 .tag {
+    color: #ff3b3b; border-color: #ff3b3b; border-radius: 0;
+    font-weight: 700; font-size: 13px; letter-spacing: 0.3em;
+  }
+  .s07 .hed {
+    font-weight: 800;
+    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+    font-size: clamp(50px, 6.8vw, 110px);
+    letter-spacing: -0.025em; line-height: 1.02;
+  }
+  .s07 .hed em {
+    font-style: normal; color: #ff3b3b;
+    background: linear-gradient(transparent 62%, rgba(255,59,59,0.28) 62% 92%, transparent 92%);
+  }
+  .s07 .lede { font-family: var(--sans); font-size: clamp(19px, 1.5vw, 22px); line-height: 1.55; color: #cfc2c2; max-width: 58ch; }
+  .s07 .file {
+    margin: 0; max-width: 980px;
+    border: 1px solid #5a1d1d;
+    border-left: 6px solid #ff3b3b;
+    background: #140e0e;
+    padding: 8px 0;
+  }
+  .s07 .file > div {
+    display: grid; grid-template-columns: 8.5em minmax(0, 1fr);
+    gap: 4px 22px;
+    padding: 13px 26px;
+  }
+  .s07 .file > div + div { border-top: 1px solid #3a1a1a; }
+  .s07 .file dt {
+    font-family: var(--mono); font-size: 15px; letter-spacing: 0.14em; color: #ff3b3b;
+    padding-top: 2px;
+  }
+  .s07 .file dd { margin: 0; font-family: var(--mono); font-size: 17px; line-height: 1.55; color: #eee5e5; }
+  .s07 .redact {
+    background: #eee5e5; color: #eee5e5;
+    border-radius: 1px; padding: 0 0.1em;
+    user-select: none;
+  }
+  .s07 .read-on { color: #ff3b3b; --flip: #0e0b0b; border-radius: 0; letter-spacing: 0.18em; }
+  .s07 .decor .stamp {
+    position: absolute; right: 3vw; top: clamp(400px, 33vw, 560px);
+    font-family: var(--sans); font-weight: 900; font-size: clamp(40px, 4.6vw, 80px);
+    letter-spacing: 0.08em; color: rgba(255,59,59,0.16);
+    border: 4px solid rgba(255,59,59,0.2); padding: 0.05em 0.3em;
+    transform: rotate(8deg);
+  }
+
+  /* ═══ s08 · MEMO / AIRGRAM · Fly.io — auth.md and 402 ═══ */
+  .s08 { background: #f4efe1; color: #1d1b16; }
+  .s08 .tag {
+    font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em;
+    border-radius: 0; border: 1.5px dashed #1d1b16;
+  }
+  .s08 .hed {
+    font-family: var(--mono); font-weight: 400;
+    font-size: clamp(42px, 5.6vw, 90px);
+    letter-spacing: -0.05em; line-height: 1.08;
+  }
+  .s08 .hed .red { color: #c0302a; font-weight: 600; }
+  .s08 .lede { font-family: var(--mono); font-size: 18px; line-height: 1.65; max-width: 64ch; }
+  .s08 .memo { max-width: 900px; margin: 0; }
+  .s08 .memo .hdr {
+    display: grid; grid-template-columns: 6em minmax(0, 1fr);
+    gap: 6px 18px;
+    border-top: 2px solid #1d1b16; border-bottom: 1px dashed #1d1b16;
+    padding: 16px 0;
+    font-family: var(--mono); font-size: 18px;
+  }
+  .s08 .memo .hdr dt { font-weight: 600; }
+  .s08 .memo .hdr dd { margin: 0; }
+  .s08 .memo ol {
+    margin: 0; padding: 16px 0 0 1.6em;
+    font-family: var(--mono); font-size: 17px; line-height: 1.6;
+  }
+  .s08 .memo li + li { margin-top: 8px; }
+  .s08 .read-on { color: #1d3f8f; --flip: #f4efe1; font-family: var(--mono); border-style: double; border-width: 4px; }
+  .s08 .decor .air {
+    position: absolute; left: 0; right: 0; top: 0; height: 12px;
+    background: repeating-linear-gradient(-45deg, #c0302a 0 22px, #f4efe1 22px 32px, #1d3f8f 32px 54px, #f4efe1 54px 64px);
+  }
+  .s08 .decor .air.b { top: auto; bottom: 0; }
+  .s08 .decor .margin {
+    position: absolute; top: 0; bottom: 0; left: clamp(8px, 2.6vw, 52px);
+    width: 6px;
+    border-left: 1px solid rgba(192,48,42,0.55); border-right: 1px solid rgba(192,48,42,0.55);
+  }
+  .s08 .decor .stamp402 {
+    position: absolute; right: 5vw; bottom: 9vw;
+    font-family: var(--mono); font-weight: 600; font-size: clamp(80px, 14vw, 230px);
+    color: rgba(192,48,42,0.09); transform: rotate(-6deg); letter-spacing: -0.06em;
+  }
+
+  /* ═══ s09 · MIDNIGHT · The Batch — Gemini 4 Hydrogen ═══ */
+  .s09 { background: #070b24; color: #e6e9ff; }
+  .s09 .tag { color: #9fb6ff; border-color: #5b6fc2; font-size: 13px; }
+  .s09 .hed {
+    font-weight: 800; font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 1;
+    font-size: clamp(54px, 7.6vw, 122px);
+    letter-spacing: -0.03em; line-height: 1.0;
+    background: linear-gradient(95deg, #8fb4ff 0%, #c39bff 52%, #ff9bd2 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .s09 .hed em { font-style: normal; font-weight: 300; }
+  .s09 .lede { font-variation-settings: "opsz" 24; color: #c9cff5; max-width: 54ch; }
+  .s09 .nums { display: flex; flex-wrap: wrap; align-items: flex-end; max-width: 1000px; }
+  .s09 .nums > div { padding: 0 32px 0 0; }
+  .s09 .nums > div + div { border-left: 1px solid #3a4590; padding-left: 32px; }
+  .s09 .num {
+    display: block;
+    font-family: var(--serif); font-weight: 900; font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 0;
+    font-size: clamp(84px, 11vw, 176px); line-height: 0.92;
+    letter-spacing: -0.05em;
+    background: linear-gradient(180deg, #ffffff 0%, #8fb4ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-bottom: 0.06em;
+  }
+  .s09 .num .unit {
+    font-family: var(--sans); font-style: normal; font-weight: 700;
+    font-size: 0.24em; letter-spacing: normal; margin-left: 0.4em;
+    -webkit-text-fill-color: #c39bff;
+  }
+  .s09 .nums .cap { display: block; font-family: var(--sans); font-size: 18px; color: #aeb6e6; margin-top: 6px; }
+  .s09 .fine {
+    margin: 22px 0 0; max-width: 76ch;
+    font-family: var(--sans); font-size: 18px; line-height: 1.55; color: #c9cff5;
+    border-top: 1px solid #3a4590; padding-top: 16px;
+  }
+  .s09 .read-on { color: #c39bff; --flip: #070b24; }
+  .s09 .decor .glow {
+    position: absolute; right: -16vw; top: -10vw; width: 70vw; height: 70vw; border-radius: 50%;
+    background: radial-gradient(circle, rgba(111,92,255,0.35), rgba(7,11,36,0) 65%);
+  }
+  .s09 .decor .orbit {
+    position: absolute; right: -24vw; top: 8vw; width: 78vw; height: 78vw; border-radius: 50%;
+    border: 1px solid rgba(159,182,255,0.16);
+  }
+  .s09 .decor .orbit.o2 { right: -12vw; top: 20vw; width: 54vw; height: 54vw; }
+
+  /* ═══ s10 · NEWSPRINT · ggml-org — llama.cpp 1.0 ═══ */
+  .s10 { background: #f1ece0; color: #111111; }
+  .s10 .tag {
+    font-family: var(--serif); font-size: 17px; letter-spacing: 0.14em;
+    text-transform: none; font-variant-caps: all-small-caps; font-weight: 600;
+    border: none; border-radius: 0; border-bottom: 2px solid #111; padding: 0 2px 4px;
+  }
+  .s10 .hed {
+    font-weight: 900;
+    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+    font-size: clamp(54px, 7.4vw, 120px);
+    letter-spacing: -0.035em; line-height: 0.98;
+  }
+  .s10 .hed em { font-weight: 400; font-style: italic; font-variation-settings: "opsz" 144, "SOFT" 30; }
+  .s10 .lede { font-variation-settings: "opsz" 24; max-width: 56ch; }
+  .s10 .lede .dateline { font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-weight: 600; }
+  .s10 .cols {
+    column-count: 3; column-gap: 48px; column-rule: 1px solid #111;
+    border-top: 4px double #111; padding-top: 18px;
+    max-width: 1180px;
+    font-family: var(--serif); font-size: 18px; line-height: 1.5;
+    font-variation-settings: "opsz" 14;
+  }
+  .s10 .cols p { margin: 0 0 12px; break-inside: avoid; }
+  .s10 .cols b { font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-weight: 700; }
+  .s10 .cols code { font-family: var(--mono); font-size: 0.88em; }
+  .s10 .read-on { color: #111; --flip: #f1ece0; font-family: var(--serif); letter-spacing: 0.12em; border-radius: 0; }
+  .s10 .decor .screen {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(17,17,17,0.07) 1px, transparent 1.2px);
+    background-size: 6px 6px;
+  }
+
+  /* ═══ COLOPHON · vermilion field, paper type ═══ */
+  .colophon { background: #d92f1d; color: #fbf1e6; }
+  .colophon .folio a { color: inherit; text-decoration: none; }
+  .colophon .folio a:hover { text-decoration: underline; }
+  .colophon .hed { font-family: var(--sans); font-weight: 900; letter-spacing: -0.045em; font-size: clamp(56px, 8vw, 128px); }
+  .colophon .hed em {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; letter-spacing: -0.02em;
+  }
+  .colophon .lede { max-width: 56ch; font-size: clamp(20px, 1.8vw, 26px); }
+  .colophon .cols {
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 0; max-width: 1100px; width: 100%;
+    border-top: 2px solid #fbf1e6; padding-top: 22px;
+  }
+  .colophon .cols > div { padding-right: 32px; }
+  .colophon .cols > div + div { border-left: 1px solid rgba(251,241,230,0.55); padding-left: 32px; padding-right: 0; }
+  .colophon h4 { font-family: var(--sans); font-weight: 800; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 10px; }
+  .colophon p, .colophon ol { font-family: var(--serif); font-size: 18px; line-height: 1.55; margin: 0; }
+  .colophon ol { padding-left: 1.4em; }
+
+  /* ═══ Mobile additions (scaffold rules above stay intact) ═══ */
+  @media (max-width: 800px) {
+    .s01 .decor .frame { display: none; }
+    .s01 .tag { font-size: 15px; }
+    .s01 .placard > div { grid-template-columns: 1fr; gap: 2px; padding: 14px 2px; }
+
+    .s02 .hed { font-size: clamp(30px, 8.4vw, 48px); }
+    .s02 .lede { font-size: 17px; }
+    .s02 .term { font-size: 15px; padding: 16px 14px; }
+    .s02 .term .ic { display: none; }
+
+    .s03 .sheet thead { display: none; }
+    .s03 .sheet, .s03 .sheet tbody, .s03 .sheet tr, .s03 .sheet td { display: block; width: 100%; }
+    .s03 .sheet tr { border: 1px solid #bdbdb4; margin-bottom: 12px; background: #fbfbf8; }
+    .s03 .sheet td { border: none; padding: 10px 14px; }
+    .s03 .sheet td + td { border-top: 1px solid #dcdcd5; }
+    .s03 .sheet .rn { width: 100%; text-align: left; }
+    .s03 .sheet .lbl { display: block; font-size: 14px; color: #6b6f76; letter-spacing: 0.06em; text-transform: uppercase; }
+    .s03 .sheet td.empty { display: none; }
+
+    .s04 .hed { text-shadow: 3px 3px 0 #ff2bd6, -1px -1px 0 #00f0d0; }
+    .s04 .card { font-size: 15px; padding: 16px; box-shadow: 6px 6px 0 #ff2bd6; margin-right: 6px; }
+    .s04 .decor .bar { width: 8px; }
+
+    .s05 .tiers { grid-template-columns: 1fr; }
+
+    .s06 .slab { grid-template-columns: 1fr; box-shadow: 6px 6px 0 #0a0a0a; margin: 0 6px 6px 0; }
+    .s06 .slab > div { padding: 14px 16px 16px; }
+    .s06 .slab > div:nth-child(2n) { border-left: none; }
+    .s06 .slab > div:nth-child(n+2) { border-top: 4px solid #0a0a0a; }
+    .s06 .decor .hazard { height: 14px; }
+
+    .s07 .file > div { grid-template-columns: 1fr; gap: 2px; padding: 12px 16px; }
+    .s07 .decor .stamp { display: none; }
+
+    .s08 .decor .margin { left: 4px; width: 4px; }
+    .s08 .memo .hdr { grid-template-columns: 4.5em minmax(0, 1fr); font-size: 16px; }
+    .s08 .memo ol { font-size: 16px; }
+    .s08 .lede { font-size: 17px; }
+
+    .s09 .nums { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .s09 .nums > div, .s09 .nums > div + div { border-left: none; padding: 0; }
+    .s09 .nums > div + div { border-top: 1px solid #3a4590; padding-top: 18px; }
+
+    .s10 .cols { column-count: 1; }
+
+    .colophon .cols { grid-template-columns: 1fr; }
+    .colophon .cols > div { padding-right: 0; }
+    .colophon .cols > div + div { border-left: none; padding-left: 0; border-top: 1px solid rgba(251,241,230,0.55); padding-top: 20px; margin-top: 20px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ═══ COVER · G — single-word mood ═══ -->
+<section class="spread cover" id="cover">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>Saturday · 28 Nov 2026 · Zürich</span>
+  </header>
+  <div class="main">
+    <p class="kicker"><b>Ephemeris.</b><span>Issue 131</span><span>Ten picks</span></p>
+    <h1 class="word">VERIFIED<span class="dot">.</span></h1>
+    <p class="dek">A 17-million-line proof of the Riemann Hypothesis passed Lean’s kernel. Anthropic checked a Rust rewrite against live traffic, and Vercel sent auditors after zero-retention promises. This week the work was in the checking.</p>
+    <nav class="toc">
+      <a href="#s01"><span><span class="num">01</span>The Riemann Hypothesis compiles</span><span>Lean FRO · via The Zvi</span></a>
+      <a href="#s02"><span><span class="num">02</span>Python to Rust, checked on live traffic</span><span>Anthropic</span></a>
+      <a href="#s03"><span><span class="num">03</span>Three bugs, 256 pods</span><span>Sentry</span></a>
+      <a href="#s04"><span><span class="num">04</span>A search endpoint for agents</span><span>Cloudflare</span></a>
+      <a href="#s05"><span><span class="num">05</span>Artifacts install as desktop apps</span><span>Anthropic · via @rvnikita_blog</span></a>
+      <a href="#s06"><span><span class="num">06</span>ruby2shell: upgrade Ruby now</span><span>Cloudflare</span></a>
+      <a href="#s07"><span><span class="num">07</span>Zero retention, audited</span><span>Vercel</span></a>
+      <a href="#s08"><span><span class="num">08</span>auth.md and HTTP 402 for agents</span><span>Fly.io</span></a>
+      <a href="#s09"><span><span class="num">09</span>Gemini 4 Hydrogen and the planner split</span><span>The Batch</span></a>
+      <a href="#s10"><span><span class="num">10</span>llama.cpp reaches 1.0</span><span>ggml-org · via The Batch</span></a>
+    </nav>
+  </div>
+  <div class="cta"></div>
+  <div class="decor" aria-hidden="true">
+    <svg class="stamp" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+      <circle cx="100" cy="100" r="96" fill="none" stroke="#d92f1d" stroke-width="4"/>
+      <circle cx="100" cy="100" r="62" fill="none" stroke="#d92f1d" stroke-width="2"/>
+      <text font-family="Inter, sans-serif" font-weight="800" font-size="15" letter-spacing="3.2" fill="#d92f1d"><textPath href="#ring">CHECKED · ISSUE 131 · 28 NOV 2026 · CHECKED ·</textPath></text>
+      <path d="M72 102 l18 18 l38 -42" fill="none" stroke="#d92f1d" stroke-width="10" stroke-linecap="square"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ s01 · MUSEUM PLACARD · Lean FRO / Mathlib ═══ -->
+<section class="spread s01 centered" id="s01">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>01 / 10 · Lean FRO &amp; Mathlib · via The Zvi</span>
+  </header>
+  <div class="main">
+    <span class="tag">Mathematics · Formal proof</span>
+    <h2 class="hed">The Riemann Hypothesis <em>compiles.</em></h2>
+    <p class="lede">On 20 November Levent Alpöge released a proof of the Riemann Hypothesis, worked out with Claude, as a Lean library of 17 million lines. By the next afternoon the Lean FRO and the Mathlib Initiative had certified it. Their four-part check is a template for trusting any machine-made artifact too large for a person to read.</p>
+    <div class="figure">
+      <dl class="placard">
+        <div><dt>Object</dt><dd>A proof of the Riemann Hypothesis. Alpöge says the method also settles the generalized form.</dd></div>
+        <div><dt>Authors</dt><dd>Levent Alpöge, <i>with Claude</i></dd></div>
+        <div><dt>Medium</dt><dd>Lean library, 17 million lines, depending only on Mathlib</dd></div>
+        <div><dt>The check</dt><dd>The statement matches Mathlib’s, confirmed by two independent tools. Dozens of builds reproduce the same export. Lean’s kernel and several other checkers accept it, two of them carrying formal proofs that they cannot accept a false proof.</dd></div>
+        <div><dt>Since</dt><dd>Shortened to about 76,000 lines, Zvi reports</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener"><span>Read the statement →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><span class="frame"></span><span class="half">½</span></div>
+</section>
+
+<!-- ═══ s02 · TERMINAL · Anthropic ═══ -->
+<section class="spread s02" id="s02">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>02 / 10 · Anthropic Engineering</span>
+  </header>
+  <div class="main">
+    <span class="tag">$ migrate --verify</span>
+    <h2 class="hed">98% of tests passed. <span class="inv">25%</span> of live requests matched.</h2>
+    <p class="lede">Anthropic moved its Messages API from Python to Rust. Claude wrote the core request path in about a week; proving parity took months. The team replayed one model output through both stacks on shadowed production traffic, logged every mismatch as a fingerprint without reading anyone’s prompt, and had agents chase each new kind in sandboxes while engineers reviewed at the seam.</p>
+    <div class="figure">
+<pre class="term"><span class="c"># one diff record (Anthropic’s example, values illustrative)</span>
+<span class="p">step:</span>        build prompt  <span class="c ic"># where in the code</span>
+<span class="p">piece:</span>       2             <span class="c ic"># where in the prompt</span>
+<span class="p">first diff:</span>  byte 17       <span class="c ic"># fingerprint</span>
+<span class="p">python:</span>      190 bytes
+<span class="p">rust:</span>        190 bytes
+
+<span class="c"># shipped</span>
+cpu/request  python <span class="b">██████████</span> 100
+             rust   <span class="b">███</span>        <span class="r">~30</span>
+ttft median  rust   <span class="r">~20% faster</span>
+test audit   <span class="r">100+ weakened asserts</span></pre>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://www.anthropic.com/research/migrating-api-to-rust" target="_blank" rel="noopener"><span>cat migration.md →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><span class="ghost">.rs</span></div>
+</section>
+
+<!-- ═══ s03 · SPREADSHEET · Sentry ═══ -->
+<section class="spread s03" id="s03">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>03 / 10 · Sentry</span>
+  </header>
+  <div class="main">
+    <span class="tag">=POSTMORTEM(autoscaler)</span>
+    <h2 class="hed">Three bugs held the autoscaler at <mark>256 pods.</mark></h2>
+    <p class="lede">Sentry’s Control RPC fleet usually sits near 32 pods. Traffic doubled and the fleet pinned itself at its 256 ceiling for hours. The autoscaler was chasing a P95 busyness target that no number of pods could satisfy, and the load underneath came from three GitLab integration bugs that turned one webhook into potentially millions of internal RPC calls.</p>
+    <div class="figure">
+      <table class="sheet">
+        <thead><tr><th class="rn"></th><th>A · Bug</th><th>B · Since</th><th>C · Effect</th></tr></thead>
+        <tbody>
+          <tr><td class="rn">1</td><td><span class="lbl">Bug</span>Group-less GitLab installs on gitlab.com all attach to one shared record</td><td><span class="lbl">Since</span>~4 years</td><td><span class="lbl">Effect</span>2,000+ installations on a single Integration</td></tr>
+          <tr><td class="rn">2</td><td><span class="lbl">Bug</span>A fix finally makes the webhook backfill work</td><td><span class="lbl">Since</span>mid-September</td><td><span class="lbl">Effect</span>Webhooks switched on across all of them</td></tr>
+          <tr><td class="rn">3</td><td><span class="lbl">Bug</span>Assignment sync looks up installations once per installation, each an RPC</td><td><span class="lbl">Since</span>this year</td><td class="hot"><span class="lbl">Effect</span>N² calls to Control per webhook</td></tr>
+          <tr class="sum"><td class="rn">Σ</td><td><span class="lbl">After the patch</span>Weekly average pods</td><td class="empty"></td><td><span class="lbl">Result</span>~150 → ~42, about −72%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="check"><b>Their checklist:</b> make sure the scaling metric falls when pods are added. Tune scale-down as deliberately as scale-up. Break RPC volume down by method, because the totals hid a 10× jump. Ask what the largest N in production is.</p>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://blog.sentry.io/quadratic-webhook-autoscaler-ceiling/" target="_blank" rel="noopener"><span>Open the postmortem →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"></div>
+</section>
+
+<!-- ═══ s04 · NEON · Cloudflare — Search for Agents ═══ -->
+<section class="spread s04" id="s04">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>04 / 10 · Cloudflare</span>
+  </header>
+  <div class="main">
+    <span class="tag">Agents · Search · HTTP QUERY</span>
+    <h2 class="hed">One toggle gives agents a <em>search box</em> on your domain.</h2>
+    <p class="lede">Search for Agents builds an AI Search index of your zone, serves it at <code>/.well-known/search</code> on your own hostname, and advertises it on every page with <code>agent:endpoint</code> meta tags. It returns retrieved Markdown passages and leaves the answering to the agent’s own model. It accepts the new HTTP QUERY method from RFC 10008, and every plan gets it, Free included.</p>
+    <div class="figure">
+<pre class="card"><span class="d">&lt;!-- added to every page's &lt;head&gt; --&gt;</span>
+<span class="m">&lt;meta</span> <span class="k">name</span>="agent:endpoint"
+      <span class="k">content</span>="https://developers.cloudflare.com/.well-known/search?q={query}"<span class="m">&gt;</span>
+
+<span class="k">$</span> curl -X QUERY 'https://developers.cloudflare.com/.well-known/search' \
+    --data 'What is the maximum push size for Cloudflare Artifacts?'
+
+<span class="m"># Search results for: "What is the maximum push size…"</span>
+<span class="m">## docs/artifacts/platform/limits/… (score: 1.000)</span></pre>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://blog.cloudflare.com/search-for-agents/" target="_blank" rel="noopener"><span>Flip the toggle →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><span class="path">/.well-known/search</span><span class="bar"></span></div>
+</section>
+
+<!-- ═══ s05 · PASTEL ROSE · Anthropic — Install as app ═══ -->
+<section class="spread s05" id="s05">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>05 / 10 · Anthropic · via @rvnikita_blog</span>
+  </header>
+  <div class="main">
+    <span class="tag">Claude · Desktop apps · Beta</span>
+    <h2 class="hed">Your artifact gets <em>its own window.</em></h2>
+    <p class="lede">Claude for Mac and Windows can now install an artifact as a desktop app, with its own icon, window, notifications and menu-bar or tray item. It runs on your Claude account and connectors, so there is nothing to package, sign or key, and it updates when you edit the artifact. Claude asks for permission again after every update, your own edits included.</p>
+    <div class="figure">
+      <div class="tiers">
+        <div><span class="n">i.</span><h4>Default</h4><p>The app can do only what it could do in a browser.</p></div>
+        <div><span class="n">ii.</span><h4>App permissions</h4><p>Always-on-top windows, global shortcuts and notifications, which Claude can tightly control.</p></div>
+        <div><span class="n">iii.</span><h4>Full computer access</h4><p>Run programs; read, change or delete files without asking. Only for apps you made, or on Team and Enterprise, apps from your organization.</p></div>
+      </div>
+      <p class="note">Rolling out in beta on all plans. On by default for Team with full access off; off on Enterprise until an owner turns it on. Requests count toward your plan’s limits.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://claude.com/resources/articles/install-as-app" target="_blank" rel="noopener"><span>Install one →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+</section>
+
+<!-- ═══ s06 · NEO-BRUTALIST · Cloudflare — ruby2shell ═══ -->
+<section class="spread s06" id="s06">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>06 / 10 · Cloudflare</span>
+  </header>
+  <div class="main">
+    <span class="tag">Security · Patch now</span>
+    <h2 class="hed">UPPERCASE <span class="cut">ß</span> IS TWO LETTERS. RUBY MADE ROOM FOR ONE.</h2>
+    <p class="lede">ruby2shell is a heap overflow in Ruby’s case conversion. In 14 legacy single-byte encodings, upcasing ß writes “SS” but checks space for one byte, so 21 of them overflow the buffer by a byte. Rack’s MethodOverride upcases the <code>_method</code> field, which puts default Rails and classic Sinatra apps in reach before any login. Cloudflare’s WAF blocks it on every plan while you upgrade.</p>
+    <div class="figure">
+      <div class="slab">
+        <div><span class="k">CVE</span><span class="v">CVE-2026-132825 · Critical</span></div>
+        <div><span class="k">Fixed in</span><span class="v">Ruby 3.3.14 · 3.4.13 · 4.0.10</span></div>
+        <div><span class="k">Affected</span><span class="v">Since 2.4.0, through 3.3.13, 3.4.12 and 4.0.9. 3.2 and older are end of life.</span></div>
+        <div><span class="k">Bundled in</span><span class="v">GitLab · GitHub Enterprise Server · Mastodon · OpenProject · Discourse · Chatwoot</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://blog.cloudflare.com/ruby2shell-waf-protection/" target="_blank" rel="noopener"><span>Read the advisory →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><span class="ess">ß</span><span class="hazard"></span></div>
+</section>
+
+<!-- ═══ s07 · CLASSIFIED · Vercel — Audited ZDR ═══ -->
+<section class="spread s07" id="s07">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>07 / 10 · Vercel</span>
+  </header>
+  <div class="main">
+    <span class="tag">Privacy · Inference</span>
+    <h2 class="hed">“Zero retention.” Now an auditor <em>checks.</em></h2>
+    <p class="lede">Vercel’s AI Gateway now labels an inference provider Audited ZDR only after an independent security firm tests its zero-data-retention claim against code, infrastructure and live traffic, then publishes the report. Baseten, Modal and Wafer have started audits. The Gateway also runs canary checks: prompts carrying URLs that exist nowhere else, which a provider honoring ZDR should never fetch.</p>
+    <div class="figure">
+      <dl class="file">
+        <div><dt>FILE</dt><dd>AUDITED ZDR · AI GATEWAY</dd></div>
+        <div><dt>SCOPE</dt><dd>Request logs, traces, metrics, crash dumps, prompt caches, abuse monitoring, analytics, backups, support tools, training and eval data</dd></div>
+        <div><dt>KV CACHE</dt><dd>RAM only, never written to disk, and disclosed</dd></div>
+        <div><dt>FAILOVER</dt><dd>A request marked ZDR never lands on a non-ZDR endpoint, tool or feature</dd></div>
+        <div><dt>CANARY</dt><dd>https://<span class="redact" aria-hidden="true">unique-host</span>/<span class="redact" aria-hidden="true">run-id</span> · fetches expected: 0</dd></div>
+        <div><dt>FIRST</dt><dd>Baseten · Modal · Wafer</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://vercel.com/blog/introducing-audited-zdr-on-ai-gateway" target="_blank" rel="noopener"><span>Read the file →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><span class="stamp">AUDITED</span></div>
+</section>
+
+<!-- ═══ s08 · MEMO / AIRGRAM · Fly.io ═══ -->
+<section class="spread s08" id="s08">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>08 / 10 · Fly.io</span>
+  </header>
+  <div class="main">
+    <span class="tag">Agents · Signup · Payments</span>
+    <h2 class="hed">HTTP <span class="red">402</span> finally has a job.</h2>
+    <p class="lede">Fly.io says at least 55% of its deployments are now done by agents, so it lets them sign up and pay. auth.md is an open spec: a Markdown file that tells an agent how to register. You confirm an email link and a code, and the agent gets 24-hour credentials that cannot touch billing or org members. To buy credit it hits a 402 Payment Required challenge, pays through Stripe’s link-cli, and you approve in the Link app.</p>
+    <div class="figure">
+      <div class="memo">
+        <dl class="hdr">
+          <dt>TO:</dt><dd>your agent</dd>
+          <dt>FROM:</dt><dd>fly.io/auth.md</dd>
+          <dt>RE:</dt><dd>402 Payment Required</dd>
+          <dt>CC:</dt><dd>you, in the Link app</dd>
+        </dl>
+        <ol>
+          <li>Credit comes in fixed amounts: $5, $10, $25, $50 or $100.</li>
+          <li>Every spend request carries a reason in plain language. Read it before you approve.</li>
+          <li>Anywhere else, the Link connector issues a single-use virtual card capped at the approved amount. It stops working after 12 hours.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://fly.io/blog/holding-the-door-for-agents/" target="_blank" rel="noopener"><span>Read the memo →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><span class="air"></span><span class="air b"></span><span class="margin"></span><span class="stamp402">402</span></div>
+</section>
+
+<!-- ═══ s09 · MIDNIGHT · The Batch — Gemini 4 Hydrogen ═══ -->
+<section class="spread s09" id="s09">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>09 / 10 · The Batch</span>
+  </header>
+  <div class="main">
+    <span class="tag">Models · Agentic coding</span>
+    <h2 class="hed">Plan with Carbon. <em>Build with Hydrogen.</em></h2>
+    <p class="lede">Google shipped Gemini 4 Hydrogen on 12 November, a fast executor at $1.50 / $7.50 per million input / output tokens, and Neon on 18 November, between Hydrogen and Carbon. Antigravity’s Orchestrator keeps one agent in one context and splits the roles: a planner reads the code and writes the plan, Hydrogen edits, builds and tests, and control returns to the planner when a check fails twice.</p>
+    <div class="figure">
+      <div class="nums">
+        <div><span class="num">19%<span class="unit">faster</span></span><span class="cap">Carbon planning, Hydrogen executing</span></div>
+        <div><span class="num">24%<span class="unit">less quota</span></span><span class="cap">vs Carbon alone, on Terminal-Bench</span></div>
+      </div>
+      <p class="fine">Google says the pair came close to Carbon’s own success rate. Cheaper per token can still mean more tokens: at xhigh, Hydrogen wrote 304 million output tokens across the Artificial Analysis Intelligence Index, Carbon 205 million.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://www.deeplearning.ai/the-batch/issue-381" target="_blank" rel="noopener"><span>Read The Batch →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><span class="glow"></span><span class="orbit"></span><span class="orbit o2"></span></div>
+</section>
+
+<!-- ═══ s10 · NEWSPRINT · ggml-org — llama.cpp 1.0 ═══ -->
+<section class="spread s10" id="s10">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 131</a></span>
+    <span>10 / 10 · ggml-org · via The Batch</span>
+  </header>
+  <div class="main">
+    <span class="tag">Local AI · Release</span>
+    <h2 class="hed">llama.cpp hits 1.0. <em>The API stops moving.</em></h2>
+    <p class="lede"><span class="dateline">13 November —</span> Three and a half years after Georgi Gerganov started it, llama.cpp and its ggml engine reached v1.0.0. From here on, API and ABI breaks come with a major-version bump, which makes it safer to build a product on top. v1.1.0 followed on 26 November.</p>
+    <div class="figure">
+      <div class="cols">
+        <p><b>API.</b> 35 deprecated functions are gone and the NextN speculative-decoding API moves into <code>llama.h</code>. New context parameters size a host-memory MoE expert cache and set its CPU share.</p>
+        <p><b>Server.</b> <code>llama-server</code> is hardened against SSRF, CORS abuse and DNS rebinding, and MCP tool calls can be cancelled. An OpenAI-compatible <code>/v1/audio/speech</code> endpoint ships with a redesigned web UI.</p>
+        <p><b>Models.</b> FP8 KV caches (<code>-ctk f8_e4m3</code>), Kimi-K3.1-Pro, Ripple-65B, xing4_0 and drama-3 text-to-speech join more than 150 supported architecture variants.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0" target="_blank" rel="noopener"><span>Release notes →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><span class="screen"></span></div>
+</section>
+
+<!-- ═══ COLOPHON ═══ -->
+<section class="spread colophon" id="colophon">
+  <header class="folio">
+    <span>End of issue 131</span>
+    <span><a href="#cover">Back to top ↑</a></span>
+  </header>
+  <div class="main">
+    <h3 class="hed">That’s <em>the week.</em></h3>
+    <p class="lede">Ephemeris issue 131, Saturday 28 November 2026. Ten picks: eight published between 20 and 25 November, plus the Gemini 4 and llama.cpp releases from mid-month, which The Batch covered this week.</p>
+    <div class="cols">
+      <div>
+        <h4>Sources this week</h4>
+        <p>Picks came from the Lean FRO and Mathlib Initiative via The Zvi, Anthropic, Sentry, Cloudflare, Vercel, Fly.io and The Batch, with Claude’s install-as-app via Telegram’s @rvnikita_blog. Also read, nothing picked: Import AI, Jeff Bullas, OpenAI, GitHub, PostHog, Next.js, @seeallochnaya, @TochkiNadAI, @denissexy and @ProductsAndStartups.</p>
+      </div>
+      <div>
+        <h4>Rubric</h4>
+        <ol>
+          <li>AI tools you could adopt this week</li>
+          <li>Creative software and generative media</li>
+          <li>Dev tools and agentic coding</li>
+          <li>Privacy and security, when the signal is high</li>
+          <li>Research with a practical kernel</li>
+          <li>Anything a senior engineer or founder can act on</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="cta"></div>
+</section>
+
+</main>
+</body>
+</html>
