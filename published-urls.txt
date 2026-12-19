@@ -32,6 +32,7 @@ https://anthropic.com/engineering/managed-agents
 https://anthropic.com/engineering/redesigning-source-control
 https://anthropic.com/features/project-deal
 https://anthropic.com/institute/recursive-self-improvement
+https://anthropic.com/institute/scaling-agents
 https://anthropic.com/news/AI-enabled-cyber-threats-mitre-attack
 https://anthropic.com/news/alberta-government-claude-cybersecurity
 https://anthropic.com/news/anthropic-acquires-stainless
@@ -162,6 +163,7 @@ https://blog.cloudflare.com/meerkat-introduction
 https://blog.cloudflare.com/ml-dsa-will-have-to-do
 https://blog.cloudflare.com/monetization-gateway
 https://blog.cloudflare.com/moq-relays
+https://blog.cloudflare.com/new-security-audit-skill
 https://blog.cloudflare.com/nginx2root
 https://blog.cloudflare.com/oauth-for-all
 https://blog.cloudflare.com/obsessive-inference-optimization
@@ -391,6 +393,7 @@ https://github.com/Pomerado/pomerado
 https://github.com/rehan-remade/universal-modder
 https://github.com/rvnikita/claude-code-statusline
 https://github.com/specs-devs/samples/tree/main/Agent%20Center
+https://github.com/TiElixir/blender-anything
 https://github.com/Twarner491/AvianVisitors
 https://github.com/wheresryan22/anatomy
 https://github.com/xai-org/grok-build
@@ -414,6 +417,7 @@ https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731
 https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
 https://huggingface.co/google/diffusiongemma-26B-A4B-it
 https://huggingface.co/Qwen/Qwen3.8-27B
+https://huggingface.co/Qwen/Qwen4-35B-A3B
 https://jack-clark.net/2026/03/23/import-ai-450-chinas-electronic-warfare-model-traumatized-llms-and-a-scaling-law-for-cyberattacks
 https://jack-clark.net/2026/04/06/import-ai-452-scaling-laws-for-cyberwar-rising-tides-of-ai-automation-and-a-puzzle-over-gdp-forecasting
 https://jack-clark.net/2026/04/13/import-ai-453-breaking-ai-agents-mirrorcode-and-ten-views-on-gradual-disempowerment
@@ -453,6 +457,7 @@ https://krea.ai/
 https://krea.ai/app
 https://krea.ai/blog/krea-2-technical-report
 https://leanprover-community.github.io/blog/posts/riemann-hypothesis
+https://lexifina.com/blog/detecting-novel-tax-loopholes-using-formal-methods
 https://lucumr.pocoo.org/2026/6/23/the-coming-loop
 https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models
 https://marktechpost.com/2026/06/27/deepseek-releases-dspark-a-speculative-decoding-framework-that-accelerates-deepseek-v4-per-user-generation-60-85-over-mtp-1
@@ -494,6 +499,7 @@ https://nextjs.org/blog/ship-less-javascript-with-ai
 https://nextjs.org/blog/turbopack-chunking
 https://nextjs.org/blog/turbopack-incremental-computation
 https://nvidianews.nvidia.com/news/nvidia-microsoft-windows-pcs-agents-rtx-spark
+https://octopus-os.si/experiments/silent-earth
 https://odyssey.systems/meet-odyssey-3
 https://openai.com/academy/codex-for-work/how-data-science-teams-use-codex
 https://openai.com/index/a-scorecard-for-the-ai-age
@@ -546,6 +552,7 @@ https://openai.com/index/introducing-the-agents-api
 https://openai.com/index/introducing-trusted-contact-in-chatgpt
 https://openai.com/index/introducing-workspace-agents-in-chatgpt
 https://openai.com/index/mapping-ai-jobs-transition-eu
+https://openai.com/index/meet-skydive
 https://openai.com/index/model-disproves-discrete-geometry-conjecture
 https://openai.com/index/model-misalignment-reporting-framework
 https://openai.com/index/mrc-supercomputer-networking
@@ -611,6 +618,7 @@ https://posthog.com/blog/making-claude-cowork-actually-useful
 https://posthog.com/blog/minimum-viable-product-marketing
 https://posthog.com/blog/moving-off-duckdb
 https://posthog.com/blog/multimodal-models-need-video
+https://posthog.com/blog/posthog-attack-dec-2026
 https://posthog.com/blog/replay-vision
 https://posthog.com/blog/self-driving-ga
 https://posthog.com/blog/self-driving-loops
@@ -672,6 +680,7 @@ https://sentry.io/blog/metrics-caught-ai-size-estimate
 https://sentry.io/blog/mongodb-query-tracing-dotnet-sentry
 https://sentry.io/blog/nextjs-export-traces-opentelemetry
 https://sentry.io/blog/nextjs-supabase-observability
+https://sentry.io/blog/nextjs-use-cache
 https://sentry.io/blog/otel-spans-errors-sentry-trace
 https://sentry.io/blog/performance-wins-traces-coding-agent
 https://sentry.io/blog/quadratic-webhook-autoscaler-ceiling
@@ -791,6 +800,7 @@ https://vercel.com/blog/introducing-vercel-connect
 https://vercel.com/blog/making-every-harness-durable
 https://vercel.com/blog/making-turborepo-ninety-six-percent-faster-with-agents-sandboxes-and-humans
 https://vercel.com/blog/optimizing-vercel-sandbox-snapshots
+https://vercel.com/blog/patching-the-linux-kernel-for-99-faster-build-cache-initialization
 https://vercel.com/blog/protecting-against-inference-theft
 https://vercel.com/blog/protecting-against-token-theft
 https://vercel.com/blog/realtime-voice-agents-on-ai-gateway

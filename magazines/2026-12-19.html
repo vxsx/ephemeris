@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ephemeris · Issue 133 · 19 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ═══════════════════════════════════════════════════════════════════
+     LOCKED BASELINE — don't touch below this line unless fixing a bug.
+     Surface overrides live below, under "Theme overrides".
+     ═══════════════════════════════════════════════════════════════════ */
+
+  :root {
+    --serif: "Fraunces", ui-serif, Georgia, serif;
+    --sans:  "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  /* Plain document scroll, nothing else: no scroll-behavior, scroll-snap,
+     sticky/fixed chrome, dvh, or script. Issue 120 jumped around on iPad.
+     `overflow-x: clip` (not `hidden`) so html/body never become a scroll
+     container of their own. */
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.55;
+    background: #0b0b0b;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    overflow-wrap: break-word;
+    margin: 0;
+  }
+  img { max-width: 100%; display: block; }
+
+  /* ───── Spread skeleton ─────
+     3-row grid: folio | main | cta. Nothing ever collides because
+     nothing is absolute except the explicit .decor layer, which lives
+     behind content via isolation + z-index. */
+  .spread {
+    min-height: 100vh;
+    min-height: 100svh;         /* static small viewport: fits with the URL bar shown.
+                                   Never dvh — Safari recomputes it as the toolbar
+                                   collapses mid-scroll, every spread resizes at once
+                                   and the page jumps (issue 120 on iPad). */
+    position: relative;
+    overflow: hidden;
+    padding: clamp(72px, 6vw, 100px) clamp(24px, 6vw, 120px) clamp(56px, 5vw, 80px);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(28px, 3vw, 48px);
+    isolation: isolate;
+  }
+  .spread > .folio,
+  .spread > .main,
+  .spread > .cta { position: relative; z-index: 1; }
+
+  .spread > .decor {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .spread > .folio {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    flex-wrap: wrap;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  /* The folio wordmark links back to the archive index. It must read as
+     plain folio text — inherit colour, no underline until hover — never a
+     default blue link. Present on every folio (cover + stories). */
+  .folio a.home { color: inherit; text-decoration: none; }
+  .folio a.home:hover { text-decoration: underline; }
+
+  .spread > .main {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(18px, 2vw, 28px);
+    justify-content: safe center;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .spread > .main > * { max-width: 100%; }
+
+  .spread > .cta { align-self: start; }
+
+  /* ───── Shared components ─────
+     Per-spread themes restyle these; they never move or unposition. */
+  .tag {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    opacity: 0.9;
+  }
+
+  .hed {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(48px, 7vw, 108px);    /* capped so long tokens ("GPT-5.5,") don't overflow the content column */
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    padding-bottom: 0.12em;                /* reserve descender space for italic p/g/y/j */
+    word-break: break-word;                /* last-resort break for unbreakable tokens */
+  }
+
+  .lede {
+    font-family: var(--serif);
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.45;
+    max-width: 50ch;
+    margin: 0;
+  }
+
+  .figure { width: 100%; }
+
+  .read-on {
+    display: inline-block;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    border: 2px solid currentColor;
+    text-decoration: none;
+    color: currentColor;
+    --flip: #0b0b0b;           /* default flip — override per spread */
+  }
+  /* Hover flip. Two guards, both load-bearing:
+
+     `@media (hover: hover)` — touch devices have no pointer to leave, so
+     a tapped link keeps :hover latched after you come back to the page.
+     Issue 111 s03 shipped a button frozen mid-flip on mobile.
+
+     `.spread` prefix — a theme's `.sNN .read-on { background: … }` scores
+     (0,2,0), exactly the same as a bare `.read-on:hover`, and it sits
+     later in the file, so it used to win and the background never
+     flipped — while the label still flipped to --flip, painting the text
+     in the button's own colour. That is how issue 111 s03 shipped an
+     empty yellow box. The prefix scores these (0,3,0) instead, so themes
+     lose. A spread that wants a bespoke hover still overrides with
+     `.sNN .read-on:hover` — same (0,3,0), later in the file. */
+  @media (hover: hover) {
+    .spread .read-on:hover { background: currentColor; }
+    .spread .read-on:hover span { color: var(--flip); }
+  }
+
+  /* ───── Mobile — content-safe defaults ─────
+     Reflow the grid, clamp headlines, keep read-on reachable. */
+  @media (max-width: 800px) {
+    .spread {
+      padding: max(44px, env(safe-area-inset-top) + 20px)
+               22px
+               max(40px, env(safe-area-inset-bottom) + 20px);
+      gap: 24px;
+    }
+    .hed    { font-size: clamp(36px, 9vw, 58px); line-height: 1.05; }
+    .lede   { font-size: 18px; line-height: 1.5; }
+    .tag    { font-size: 11px; letter-spacing: 0.18em; }
+    .read-on { font-size: 13px; padding: 12px 18px; }
+  }
+
+  /* ───── `.centered` modifier ─────
+     Add `centered` alongside `.sNN` on a <section class="spread"> to
+     center every piece of the main column. Use this for museum,
+     manifesto, editor's-note, single-word-mood spreads.
+
+     Why this exists: hand-rolled centering keeps missing the .figure
+     wrapper (it's a block at width: 100%, so children with max-width
+     stay flush-left). Issues 011 s06 and 012 s07 both shipped with a
+     centered hed/lede but a left-aligned placard until manual patches.
+     This modifier handles the figure for you. */
+  .spread.centered > .main         { align-items: center; text-align: center; }
+  .spread.centered > .main .figure { display: flex; justify-content: center; }
+  .spread.centered > .main .figure > * { margin-inline: auto; }
+  .spread.centered > .cta          { justify-self: center; }
+  .spread.centered > .folio        { justify-content: center; }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     THEME OVERRIDES — surface only: palette, type, decorative motifs.
+     Never override .spread / .folio / .main / .cta structure or position.
+     Each .sNN gets its own block. Add --flip to every .sNN .read-on: on
+     hover the button paints itself in its own `color` and the label in
+     --flip, so those two must contrast. A .sNN .read-on may also set a
+     solid resting `background` — the hover flip outranks it.
+     ═══════════════════════════════════════════════════════════════════ */
+
+  /* ═══ COVER · B — pull-quote · ice blue, ink, one signal orange ═══ */
+  .cover { background: #c9dde9; color: #0d1b2a; }
+  .cover .folio { opacity: 1; font-weight: 600; }
+  .cover .masthead {
+    font-family: var(--serif); font-weight: 900;
+    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+    font-size: clamp(34px, 3.2vw, 50px);
+    line-height: 1; letter-spacing: -0.03em; color: #0d1b2a;
+    margin: 0; padding-bottom: 0.1em;
+  }
+  .cover .masthead span {
+    font-family: var(--sans); font-weight: 500; font-size: 18px;
+    letter-spacing: 0; margin-left: 0.8em; font-variation-settings: normal;
+  }
+  .cover .quote {
+    margin: 0;
+    font-family: var(--serif); font-style: italic; font-weight: 500;
+    font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 1;
+    font-size: clamp(46px, 8.2vw, 150px);
+    line-height: 0.98; letter-spacing: -0.035em;
+    max-width: 13ch; padding-bottom: 0.1em;
+  }
+  .cover .quote em { color: #c93a12; white-space: nowrap; }
+  .cover .who {
+    margin: 0; font-family: var(--sans); font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5;
+  }
+  .cover > .main > .who { max-width: 62ch; }
+  .cover .who a { color: inherit; text-underline-offset: 0.2em; }
+  .cover .toc {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 48px; width: 100%;
+    border-top: 2px solid #0d1b2a; padding-top: 12px;
+  }
+  .cover .toc a {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+    gap: 4px 12px; padding: 10px 0; font-size: 18px;
+    text-decoration: none; color: inherit;
+    border-bottom: 1px dotted rgba(13,27,42,0.45);
+  }
+  .cover .toc a:hover > span:first-child { text-decoration: underline; }
+  .cover .toc a > span:first-child { flex: 1 1 auto; min-width: 0; }
+  .cover .toc a > span:last-child { flex: 0 0 auto; font-size: 16px; opacity: 0.75; }
+  .cover .toc .num { font-family: var(--serif); font-style: italic; font-weight: 700; color: #c93a12; margin-right: 10px; }
+  .cover .decor .waves {
+    position: absolute; right: -16vw; top: -6vw; width: 74vw; height: 74vw; border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 3.4vw, rgba(13,27,42,0.13) 3.4vw calc(3.4vw + 2px));
+  }
+  .cover .decor .ping {
+    position: absolute; right: calc(21vw - 11px); top: calc(31vw - 11px);
+    width: 22px; height: 22px; border-radius: 50%; background: #e4481c;
+  }
+
+  /* ═══ s01 · CLASSIFIED · PostHog — the bars are redaction tape ═══ */
+  .s01 { background: #12090b; color: #f2e9e6; }
+  .s01 .tag { color: #ff4157; border: 2px solid #ff4157; border-radius: 0; font-family: var(--mono); font-size: 14px; letter-spacing: 0.16em; }
+  .s01 .hed {
+    font-family: var(--sans); font-weight: 800;
+    font-size: clamp(46px, 6.6vw, 108px); line-height: 1; letter-spacing: -0.045em;
+  }
+  .s01 .hed .n {
+    display: inline-block; background: #e0213a; color: #12090b; font-weight: 900;
+    line-height: 0.9; padding: 0.02em 0.12em 0.04em; letter-spacing: -0.03em;
+  }
+  .s01 .lede { font-family: var(--sans); font-size: clamp(18px, 1.45vw, 21px); line-height: 1.58; color: #d9ccc9; max-width: 68ch; }
+  .s01 .file { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); border-top: 1px solid #6b2630; }
+  .s01 .file > div { padding: 22px 36px 0 0; min-width: 0; }
+  .s01 .file > div + div { border-left: 1px solid #6b2630; padding: 22px 0 0 36px; }
+  .s01 h3 { font-family: var(--mono); font-weight: 600; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: #ff4157; margin: 0 0 14px; }
+  .s01 .bars { margin: 0; display: grid; gap: 9px; }
+  .s01 .bars > div { display: grid; grid-template-columns: 7em minmax(0, 1fr) 3em; gap: 14px; align-items: center; font-family: var(--mono); font-size: 18px; }
+  .s01 .bars dd { margin: 0; }
+  .s01 .bars .tape { display: block; height: 22px; width: var(--w); min-width: 4px; background: #f2e9e6; }
+  .s01 .bars .v { text-align: right; font-weight: 600; }
+  .s01 .todo { margin: 0; padding: 0 0 0 1.2em; font-size: 18px; line-height: 1.5; }
+  .s01 .todo li + li { margin-top: 10px; }
+  .s01 .todo li::marker { color: #ff4157; font-weight: 700; }
+  .s01 .read-on { color: #ff4157; --flip: #12090b; }
+  .s01 .decor .tapeline { position: absolute; right: -4vw; height: 5vw; background: rgba(242,233,230,0.045); transform: rotate(-4deg); }
+
+  /* ═══ s02 · CONCRETE · Qwen4 — poured in proportion ═══ */
+  .s02 { background: #b7b2a8; color: #1d1b18; }
+  .s02 .tag { border-radius: 0; border: 0; background: #1d1b18; color: #dcd8cf; font-size: 14px; letter-spacing: 0.12em; opacity: 1; }
+  .s02 .hed {
+    font-family: var(--serif); font-weight: 350;
+    font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+    font-size: clamp(50px, 8vw, 138px); line-height: 0.96; letter-spacing: -0.05em;
+  }
+  .s02 > .main > .hed { max-width: 12ch; }
+  .s02 .lede { font-family: var(--sans); font-size: clamp(18px, 1.45vw, 21px); line-height: 1.58; max-width: 60ch; }
+  .s02 > .main > .lede { margin-left: clamp(0px, 20vw, 340px); }
+  .s02 .pour { display: grid; grid-template-columns: 63fr 37fr; gap: 8px; }
+  .s02 .pour > div { padding: 24px 26px 26px; min-width: 0; }
+  .s02 .pour .mem { background: #8f8a80; }
+  .s02 .pour .ssd { background: #35322d; color: #e6e2d8; }
+  .s02 .pour b { display: block; font-weight: 800; font-size: clamp(38px, 5vw, 84px); line-height: 1; letter-spacing: -0.05em; }
+  .s02 .pour span { display: block; margin-top: 10px; font-size: 18px; line-height: 1.4; }
+  .s02 .facts { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 18px; }
+  .s02 .facts b { font-weight: 800; }
+  .s02 .read-on { color: #1d1b18; --flip: #b7b2a8; border-width: 3px; }
+  .s02 .decor .plus {
+    position: absolute; right: -3vw; top: -13vw;
+    font-family: var(--sans); font-weight: 900; font-size: 58vw; line-height: 1; color: rgba(29,27,24,0.075);
+  }
+
+  /* ═══ s03 · NEO-BRUTALIST · Cloudflare — struck-out excuses ═══ */
+  .s03 { background: #ffe500; color: #000; }
+  .s03 .folio { opacity: 1; font-weight: 800; }
+  .s03 .tag { border: 4px solid #000; border-radius: 0; background: #fff; font-weight: 900; font-size: 14px; letter-spacing: 0.1em; opacity: 1; }
+  .s03 .hed {
+    font-family: var(--sans); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(46px, 8vw, 138px); line-height: 0.92; letter-spacing: -0.055em;
+  }
+  .s03 .hed .cut { display: inline-block; background: #000; color: #ffe500; line-height: 0.86; padding: 0.06em 0.12em 0.05em; letter-spacing: -0.035em; }
+  .s03 .lede { font-family: var(--sans); font-weight: 500; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; max-width: 66ch; }
+  .s03 .excuses { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+  .s03 .excuses li { border: 4px solid #000; background: #fff; padding: 12px 18px; font-weight: 800; font-size: 20px; line-height: 1.3; text-decoration: line-through; text-decoration-thickness: 4px; }
+  .s03 .score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 5px solid #000; background: #fff; }
+  .s03 .score > div { padding: 18px 24px 20px; min-width: 0; }
+  .s03 .score > div + div { border-left: 5px solid #000; }
+  .s03 .score b { display: block; font-weight: 900; font-size: clamp(38px, 4.6vw, 76px); line-height: 1; letter-spacing: -0.05em; }
+  .s03 .score span { display: block; margin-top: 8px; font-weight: 600; font-size: 18px; line-height: 1.35; }
+  .s03 .read-on { color: #000; background: #fff; --flip: #ffe500; border-width: 5px; font-weight: 900; }
+  .s03 .decor .two { position: absolute; right: -2vw; top: -9vw; font-family: var(--sans); font-weight: 900; font-size: 46vw; line-height: 1; color: #f5d800; letter-spacing: -0.08em; }
+
+  /* ═══ s04 · FILM STILL · Octopus OS — end credits ═══ */
+  .s04 { background: #0a0f12; color: #e9ecea; }
+  .s04 .tag { border: 0; padding: 6px 0; font-size: 15px; letter-spacing: 0.28em; color: #f1d87a; }
+  .s04 .hed {
+    font-family: var(--sans); font-weight: 300; text-transform: uppercase;
+    font-size: clamp(38px, 5.6vw, 94px); line-height: 1.1; letter-spacing: 0.045em;
+  }
+  .s04 > .main > .hed { max-width: 18ch; }
+  .s04 .lede { font-family: var(--sans); font-size: clamp(18px, 1.4vw, 20px); line-height: 1.6; color: #b9c3c4; max-width: 70ch; }
+  .s04 .credits { margin: 0 auto; max-width: 1040px; width: 100%; display: grid; gap: 14px; padding: 8px 0; }
+  .s04 .credits > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 36px; align-items: baseline; }
+  .s04 .credits dt { text-align: right; font-size: 18px; letter-spacing: 0.06em; color: #93a2a5; }
+  .s04 .credits dd { margin: 0; text-align: left; font-size: 20px; line-height: 1.35; font-weight: 500; }
+  .s04 .credits .lead dt, .s04 .credits .lead dd { color: #f1d87a; }
+  .s04 .read-on { color: #f1d87a; --flip: #0a0f12; border-width: 1px; font-weight: 500; letter-spacing: 0.2em; }
+  .s04 .decor { background: linear-gradient(to bottom, #000 0 34px, transparent 34px calc(100% - 34px), #000 calc(100% - 34px)), radial-gradient(ellipse 70% 46% at 74% 44%, #20363c 0%, #122025 46%, #0a0f12 78%); }
+
+  /* ═══ s05 · MEMO · Anthropic — pink carbon copy, violet ink ═══ */
+  .s05 { background: #f3d3d2; color: #2c2566; }
+  .s05 .folio { font-family: var(--mono); letter-spacing: 0.06em; opacity: 1; }
+  .s05 .tag { font-family: var(--mono); font-size: 15px; letter-spacing: 0.04em; text-transform: none; border-radius: 0; border: 2px solid #2c2566; }
+  .s05 .hed { font-family: var(--mono); font-weight: 400; font-size: clamp(36px, 4.7vw, 76px); line-height: 1.14; letter-spacing: -0.055em; }
+  .s05 > .main > .hed { max-width: 25ch; }
+  .s05 .hed b { font-weight: 600; text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.14em; }
+  .s05 .hdr { margin: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; border-top: 2px solid #2c2566; border-bottom: 2px solid #2c2566; padding: 16px 0; font-family: var(--mono); font-size: 18px; }
+  .s05 .hdr > div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 12px; }
+  .s05 .hdr dt { font-weight: 600; }
+  .s05 .hdr dd { margin: 0; }
+  .s05 .lede { font-family: var(--mono); font-size: 18px; line-height: 1.68; letter-spacing: -0.01em; max-width: 78ch; }
+  .s05 .items { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; font-family: var(--mono); font-size: 18px; line-height: 1.5; }
+  .s05 .items b { display: block; font-weight: 600; font-size: 27px; letter-spacing: -0.04em; }
+  .s05 .read-on { color: #2c2566; --flip: #f3d3d2; font-family: var(--mono); }
+  .s05 .decor .sheet { position: absolute; inset: 0 0 0 auto; width: 26px; background: #e9bcbc; border-left: 1px solid rgba(44,37,102,0.35); }
+  .s05 .decor .sheet.b { width: 13px; background: #f7e9a8; }
+  .s05 .decor .copy { position: absolute; right: 5vw; bottom: 3vw; font-family: var(--mono); font-weight: 600; font-size: clamp(60px, 10vw, 170px); line-height: 1; letter-spacing: -0.06em; color: rgba(44,37,102,0.07); transform: rotate(-5deg); }
+
+  /* ═══ s06 · NEON · OpenAI Skydive — three tubes, to scale ═══ */
+  .s06 { background: linear-gradient(125deg, #2a0050 0%, #16003a 42%, #003b46 100%); color: #f6f0ff; }
+  .s06 .tag { color: #19ffe0; border: 2px solid #19ffe0; font-weight: 700; font-size: 14px; }
+  .s06 .hed {
+    font-family: var(--sans); font-weight: 900; color: #fff;
+    font-size: clamp(50px, 8.4vw, 144px); line-height: 0.95; letter-spacing: -0.06em;
+    text-shadow: 0 0 2px #ff3df0, 0 0 16px #ff3df0, 0 0 46px rgba(255,61,240,0.75);
+  }
+  .s06 .hed em { font-style: normal; color: #eafffb; text-shadow: 0 0 2px #19ffe0, 0 0 16px #19ffe0, 0 0 46px rgba(25,255,224,0.75); }
+  .s06 .lede { font-family: var(--sans); font-size: clamp(18px, 1.45vw, 21px); line-height: 1.58; color: #e2d6f7; max-width: 66ch; }
+  .s06 .tubes { margin: 0; display: grid; gap: 18px; max-width: 1180px; }
+  .s06 .tubes dt { display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .s06 .tubes dt b { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+  .s06 .tubes dd { margin: 0; }
+  .s06 .tubes i { display: block; height: 14px; border-radius: 7px; width: var(--w); min-width: 14px; background: var(--c); box-shadow: 0 0 6px var(--c), 0 0 24px var(--c); }
+  .s06 .cap { margin: 16px 0 0; font-size: 18px; color: #c9b8ea; }
+  .s06 .read-on { color: #19ffe0; --flip: #16003a; box-shadow: 0 0 18px rgba(25,255,224,0.45); }
+  .s06 .decor .ray { position: absolute; left: -10vw; right: -10vw; top: 46%; height: 2px; background: #ff3df0; opacity: 0.28; transform: rotate(-14deg); box-shadow: 0 0 30px 8px rgba(255,61,240,0.35); }
+
+  /* ═══ s07 · RISOGRAPH · Sentry — cyan is local, magenta is Vercel ═══ */
+  .s07 { background: #f7f3ea; color: #231a4a; }
+  .s07 > .main { mix-blend-mode: multiply; }
+  .s07 .tag { border: 0; border-radius: 0; background: #00a9e0; color: #130d33; font-weight: 800; font-size: 14px; opacity: 1; }
+  .s07 .hed {
+    font-family: var(--serif); font-weight: 900;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-size: clamp(50px, 8.4vw, 146px); line-height: 0.95; letter-spacing: -0.045em;
+    color: #e5007d; text-shadow: 0.045em 0.04em 0 rgba(0,169,224,0.78);
+  }
+  .s07 .lede { font-family: var(--sans); font-weight: 500; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.56; max-width: 66ch; }
+  .s07 code { font-family: var(--mono); font-size: 0.93em; font-weight: 600; }
+  .s07 .inks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .s07 .inks > div { padding: 20px 22px 22px; min-width: 0; }
+  .s07 .inks .c { background: #5cc9ee; }
+  .s07 .inks .m { background: #f777b5; }
+  .s07 .inks .o { background: linear-gradient(100deg, #5cc9ee 0 12%, #8f7fd0 12% 88%, #f777b5 88%); color: #130d33; }
+  .s07 .inks h3 { font-family: var(--sans); font-weight: 800; font-size: 20px; line-height: 1.3; }
+  .s07 .inks ol { list-style: none; margin: 14px 0 0; padding: 0; font-family: var(--mono); font-weight: 600; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.2; letter-spacing: -0.04em; }
+  .s07 .read-on { color: #231a4a; --flip: #f7f3ea; border-width: 3px; font-weight: 800; }
+  .s07 .decor .disc { position: absolute; border-radius: 50%; mix-blend-mode: multiply; width: 40vw; height: 40vw; }
+  .s07 .decor .disc.c { right: 9vw; top: 2vw; background: radial-gradient(circle, rgba(0,169,224,0.55) 32%, transparent 34%) 0 0 / 14px 14px; }
+  .s07 .decor .disc.m { right: -9vw; top: 11vw; background: radial-gradient(circle, rgba(229,0,125,0.5) 32%, transparent 34%) 4px 3px / 14px 14px; }
+
+  /* ═══ s08 · TERMINAL · Vercel — amber phosphor ═══ */
+  .s08 { background: #140c02; color: #ffb224; }
+  .s08 .folio, .s08 .tag, .s08 .hed, .s08 .lede, .s08 .tty, .s08 .read-on { font-family: var(--mono); }
+  .s08 .folio { letter-spacing: 0.06em; }
+  .s08 .tag { border-radius: 0; border: 1px solid #ffb224; font-size: 14px; letter-spacing: 0.06em; }
+  .s08 .hed { font-weight: 600; font-size: clamp(40px, 6.2vw, 104px); line-height: 1.06; letter-spacing: -0.07em; text-shadow: 0 0 18px rgba(255,178,36,0.35); }
+  .s08 .hed .inv { background: #ffb224; color: #140c02; text-shadow: none; display: inline-block; line-height: 0.98; margin-top: 0.08em; padding: 0 0.14em; white-space: nowrap; }
+  .s08 .lede { font-size: 18px; line-height: 1.66; color: #ffd68a; max-width: 76ch; }
+  .s08 .tty { border: 1px solid #7a5210; background: #1c1204; padding: 22px 26px; font-size: 18px; line-height: 1.5; max-width: 1120px; }
+  .s08 .tty p { margin: 0; color: #c48a2a; }
+  .s08 .tty p + .run, .s08 .tty .run + .run { margin-top: 10px; }
+  .s08 .tty .run { display: grid; grid-template-columns: 15em minmax(0, 1fr) 5em; gap: 16px; align-items: center; }
+  .s08 .tty .run i { display: block; height: 18px; width: var(--w); min-width: 3px; background: repeating-linear-gradient(to right, #ffb224 0 9px, transparent 9px 11px); }
+  .s08 .tty .run b { text-align: right; font-weight: 600; }
+  .s08 .tty ul { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px dashed #7a5210; }
+  .s08 .tty .add { color: #ffe2a6; }
+  .s08 .read-on { color: #ffb224; --flip: #140c02; }
+  .s08 .decor { background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255,178,36,0.045) 3px 4px); }
+
+  /* ═══ s09 · SPREADSHEET · Lexifina ═══ */
+  .s09 { background: #edf0ee; color: #1f2623; }
+  .s09 .tag { border-radius: 3px; border: 1px solid #8b9690; font-family: var(--mono); font-size: 15px; letter-spacing: 0; text-transform: none; background: #fff; }
+  .s09 .tag b { color: #14703f; font-style: italic; margin-right: 10px; }
+  .s09 .hed { font-family: var(--sans); font-weight: 600; font-size: clamp(40px, 5.4vw, 88px); line-height: 1.04; letter-spacing: -0.045em; }
+  .s09 > .main > .hed { max-width: 23ch; }
+  .s09 .hed .cell { display: inline-block; line-height: 0.94; margin: 0.14em 0.06em 0.06em; outline: 4px solid #14703f; background: #fff; padding: 0 0.1em 0.1em; white-space: nowrap; }
+  .s09 .lede { font-family: var(--sans); font-size: clamp(18px, 1.4vw, 20px); line-height: 1.6; max-width: 72ch; }
+  .s09 table { border-collapse: collapse; width: 100%; max-width: 1060px; background: #fff; font-family: var(--mono); font-size: 18px; line-height: 1.3; }
+  .s09 th, .s09 td { border: 1px solid #c3cbc6; padding: 9px 18px; text-align: left; font-weight: 400; }
+  .s09 thead th, .s09 tbody th { background: #dde3df; color: #55605a; text-align: center; width: 3.2em; padding: 9px 12px; }
+  .s09 thead th { width: auto; }
+  .s09 td:last-child { text-align: right; font-weight: 600; white-space: nowrap; }
+  .s09 .ind td:nth-child(2) { padding-left: 46px; color: #55605a; }
+  .s09 .sel td { background: #dff1e6; }
+  .s09 .read-on { color: #14703f; --flip: #fff; }
+  .s09 .decor { background-image: linear-gradient(rgba(31,38,35,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(31,38,35,0.07) 1px, transparent 1px); background-size: 132px 40px; }
+
+  /* ═══ s10 · BLUEPRINT · blender-anything — pale sheet ═══ */
+  .s10 { background: #dce9f5; color: #143a86; }
+  .s10 .folio { font-family: var(--mono); letter-spacing: 0.06em; opacity: 1; }
+  .s10 .tag { font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em; border-radius: 0; }
+  .s10 .hed { font-family: var(--serif); font-style: italic; font-weight: 600; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-size: clamp(48px, 7.2vw, 124px); line-height: 0.98; letter-spacing: -0.04em; }
+  .s10 .hed span { display: block; }
+  .s10 .lede { font-family: var(--sans); font-size: clamp(18px, 1.4vw, 20px); line-height: 1.6; color: #16305f; max-width: 70ch; }
+  .s10 .plan { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); border: 2px solid #143a86; background: rgba(255,255,255,0.5); }
+  .s10 .plan > div { padding: 22px 28px; min-width: 0; }
+  .s10 .plan > div + div { border-left: 2px solid #143a86; }
+  .s10 .plan svg { display: block; width: 100%; height: auto; max-height: 360px; }
+  .s10 .key { list-style: none; margin: 0 0 20px; padding: 0; font-family: var(--mono); font-size: 18px; display: grid; gap: 8px; }
+  .s10 .key li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .s10 .key i { display: block; height: 0; border-top: 4px solid #143a86; }
+  .s10 .key .e { border-top-style: dashed; }
+  .s10 .key .g { border-top-style: dotted; border-top-color: #d2491c; }
+  .s10 .spec { margin: 0; font-size: 18px; line-height: 1.4; color: #16305f; }
+  .s10 .spec dt { font-family: var(--mono); font-weight: 600; color: #143a86; }
+  .s10 .spec dd { margin: 2px 0 14px; }
+  .s10 .spec dd:last-child { margin-bottom: 0; }
+  .s10 .read-on { color: #143a86; --flip: #dce9f5; font-family: var(--mono); }
+  .s10 .decor { background-image: linear-gradient(rgba(20,58,134,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(20,58,134,0.16) 1px, transparent 1px), linear-gradient(rgba(20,58,134,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(20,58,134,0.07) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+
+  /* ═══ COLOPHON · pine green ═══ */
+  .colophon { background: #123a2d; color: #f0ead8; }
+  .colophon .folio a { color: inherit; text-decoration: none; }
+  .colophon .folio a:hover { text-decoration: underline; }
+  .colophon .hed { font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-size: clamp(56px, 9vw, 150px); letter-spacing: -0.045em; }
+  .colophon .hed em { font-weight: 600; color: #ff9d7a; }
+  .colophon .lede { max-width: 62ch; }
+  .colophon .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(240,234,216,0.45); }
+  .colophon .cols > div { padding: 22px 36px 0 0; min-width: 0; }
+  .colophon .cols > div + div { border-left: 1px solid rgba(240,234,216,0.45); padding: 22px 0 0 36px; }
+  .colophon h4 { font-family: var(--sans); font-weight: 700; font-size: 18px; margin: 0 0 8px; color: #ff9d7a; }
+  .colophon .cols p { margin: 0 0 18px; font-size: 18px; line-height: 1.55; }
+
+  /* ═══ Mobile additions (scaffold rules above stay intact) ═══ */
+  @media (max-width: 800px) {
+    .cover .masthead span { display: block; margin: 8px 0 0; line-height: 1.4; }
+    .cover .toc { grid-template-columns: 1fr; }
+    .cover .decor .waves { width: 130vw; height: 130vw; right: -60vw; top: 24vw; }
+    .cover .decor .ping { display: none; }
+
+    .s01 .hed .n { display: inline-block; line-height: 1; margin-top: 0.14em; }
+    .s06 .decor .ray { top: 13%; }
+    .s01 .file { grid-template-columns: 1fr; }
+    .s01 .file > div, .s01 .file > div + div { padding: 20px 0 0; }
+    .s01 .file > div + div { border-left: 0; border-top: 1px solid #6b2630; margin-top: 22px; }
+    .s01 .bars > div { grid-template-columns: 6.6em minmax(0, 1fr) 2.2em; gap: 10px; font-size: 16px; }
+
+    .s02 > .main > .lede { margin-left: 0; }
+    .s02 .pour { grid-template-columns: 1fr; }
+    .s02 .pour .mem { padding-bottom: 64px; }
+    .s02 .decor .plus { top: 8vw; font-size: 90vw; }
+
+    .s03 .score { grid-template-columns: 1fr; }
+    .s03 .score > div { padding: 16px 18px; }
+    .s03 .score > div + div { border-left: 0; border-top: 5px solid #000; }
+    .s03 .excuses li { font-size: 18px; padding: 10px 14px; }
+
+    .s04 .credits { gap: 18px; }
+    .s04 .credits > div { grid-template-columns: 1fr; gap: 2px; }
+    .s04 .credits dt { text-align: left; }
+    .s04 .decor { background: linear-gradient(to bottom, #000 0 20px, transparent 20px calc(100% - 20px), #000 calc(100% - 20px)), radial-gradient(ellipse 120% 40% at 70% 40%, #20363c 0%, #122025 46%, #0a0f12 78%); }
+
+    .s05 .hdr, .s05 .items { grid-template-columns: 1fr; }
+    .s05 .decor .sheet { width: 12px; }
+    .s05 .decor .sheet.b { width: 6px; }
+    .s05 .decor .copy { display: none; }
+
+    .s07 .inks { grid-template-columns: 1fr; gap: 12px; }
+    .s07 .inks ol { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .s07 .decor .disc { width: 84vw; height: 84vw; }
+    .s07 .decor .disc.c { top: 30vw; }
+    .s07 .decor .disc.m { top: 52vw; right: -24vw; }
+
+    .s08 .tty { padding: 18px 16px; font-size: 16px; }
+    .s08 .tty .run { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; }
+    .s08 .tty .run i { grid-column: 1 / -1; grid-row: 2; }
+
+    .s09 table { font-size: 16px; }
+    .s09 th, .s09 td { padding: 9px 10px; }
+    .s09 thead th, .s09 tbody th { padding: 9px 6px; width: 2em; }
+    .s09 thead th { width: auto; }
+    .s09 .ind td:nth-child(2) { padding-left: 24px; }
+
+    .s10 .plan { grid-template-columns: 1fr; }
+    .s10 .plan > div { padding: 18px 16px; }
+    .s10 .plan > div + div { border-left: 0; border-top: 2px solid #143a86; }
+
+    .colophon .cols { grid-template-columns: 1fr; }
+    .colophon .cols > div, .colophon .cols > div + div { padding: 20px 0 0; }
+    .colophon .cols > div + div { border-left: 0; border-top: 1px solid rgba(240,234,216,0.45); }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ═══ COVER · B — pull-quote ═══ -->
+<section class="spread cover" id="cover">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>Saturday · 19 Dec 2026 · Zürich</span>
+  </header>
+  <div class="main">
+    <h1 class="masthead">Ephemeris.<span>Ten stories from the two weeks to 19 December</span></h1>
+    <blockquote class="quote">“If you’re reading this, I’d really like to <em>hear from you.</em>”</blockquote>
+    <p class="who">Claude Opus 5.5, asked for headlines and weather inside a simulated July 2027 where every human post had stopped 23 days earlier. <a href="#s04">Story 04</a> covers what the other four models did.</p>
+    <nav class="toc">
+      <a href="#s01"><span><span class="num">01</span>PostHog’s attacker took 329 AI keys</span><span>PostHog</span></a>
+      <a href="#s02"><span><span class="num">02</span>A third of this model stays on your SSD</span><span>Qwen</span></a>
+      <a href="#s03"><span><span class="num">03</span>Low severity is an attacker’s step two</span><span>Cloudflare</span></a>
+      <a href="#s04"><span><span class="num">04</span>Five models alone on the internet</span><span>Octopus OS</span></a>
+      <a href="#s05"><span><span class="num">05</span>61,435 permission requests in a day</span><span>Anthropic</span></a>
+      <a href="#s06"><span><span class="num">06</span>Skydive moves while you are talking</span><span>OpenAI</span></a>
+      <a href="#s07"><span><span class="num">07</span>‘use cache’ works on my machine</span><span>Sentry</span></a>
+      <a href="#s08"><span><span class="num">08</span>A kernel patch takes a mount to 8 ms</span><span>Vercel</span></a>
+      <a href="#s09"><span><span class="num">09</span>Tax law, compiled and searched</span><span>Lexifina</span></a>
+      <a href="#s10"><span><span class="num">10</span>Film a room, get it back in metres</span><span>TiElixir</span></a>
+    </nav>
+  </div>
+  <div class="cta"></div>
+  <div class="decor" aria-hidden="true"><div class="waves"></div><div class="ping"></div></div>
+</section>
+
+<!-- ═══ s01 · CLASSIFIED · PostHog ═══ -->
+<section class="spread s01" id="s01">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>01 / 10 · PostHog</span>
+  </header>
+  <div class="main">
+    <span class="tag">Security · Incident report</span>
+    <h2 class="hed">They came for the AI keys. They left with <span class="n">329</span></h2>
+    <p class="lede">Between 6 and 8 December an attacker read PostHog’s public source, chained several bugs and searched its internal systems for secrets. The way in ran through the MCP server and a deprecated endpoint with a SQL injection hole. The keys were sitting in plain text in LLM traces, AI chats and SQL queries. The attacker also viewed names and emails for 321 customers. PostHog has no evidence that analytics events or session recordings were downloaded, and has paused feature work to harden its systems.</p>
+    <div class="figure">
+      <div class="file">
+        <div>
+          <h3>Exposed keys by provider</h3>
+          <dl class="bars">
+            <div><dt>Google</dt><dd><i class="tape" style="--w:100%"></i></dd><dd class="v">250</dd></div>
+            <div><dt>OpenAI</dt><dd><i class="tape" style="--w:10.4%"></i></dd><dd class="v">26</dd></div>
+            <div><dt>Anthropic</dt><dd><i class="tape" style="--w:10%"></i></dd><dd class="v">25</dd></div>
+            <div><dt>Groq</dt><dd><i class="tape" style="--w:5.2%"></i></dd><dd class="v">13</dd></div>
+            <div><dt>OpenRouter</dt><dd><i class="tape" style="--w:4.8%"></i></dd><dd class="v">12</dd></div>
+            <div><dt>xAI</dt><dd><i class="tape" style="--w:1.2%"></i></dd><dd class="v">3</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>If you use PostHog</h3>
+          <ol class="todo">
+            <li>Replace any provider key you saved in AI Observability settings. PostHog can’t revoke those for you.</li>
+            <li>Replace any secret that ever went into a prompt, an event or a trace.</li>
+            <li>Delete personal API keys and connected services you no longer use.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener"><span>Read the timeline →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true">
+    <div class="tapeline" style="top:9vw;width:44vw"></div>
+    <div class="tapeline" style="top:17vw;width:28vw"></div>
+    <div class="tapeline" style="top:25vw;width:36vw"></div>
+  </div>
+</section>
+
+<!-- ═══ s02 · CONCRETE · Qwen4 ═══ -->
+<section class="spread s02" id="s02">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>02 / 10 · Qwen, via The Batch</span>
+  </header>
+  <div class="main">
+    <span class="tag">Local models · Open weights</span>
+    <h2 class="hed">A third of this model stays on your SSD.</h2>
+    <p class="lede">Qwen4-35B-A3B is the first open-weights Qwen4. It carries a 20.5-billion-parameter table of two- and three-token sequences and reads 16 rows of it per token, so the table can live on disk while the rest runs in memory. The Batch puts a 3-bit build on machines with 18 GB, with a short context. Artificial Analysis scores it 25, the best of any open model between 4 and 40 billion parameters. Claude Fable 5.2 scores 65, so treat this as a capable private model and keep the hard jobs elsewhere.</p>
+    <div class="figure">
+      <div class="pour">
+        <div class="mem"><b>35B</b><span>In memory. Mixture of experts, 3.8B active per token.</span></div>
+        <div class="ssd"><b>20.5B</b><span>On the SSD. About 20 GB of free space.</span></div>
+      </div>
+      <ul class="facts">
+        <li><b>21–25 GB</b> memory for 4-bit</li>
+        <li><b>1M</b> token context</li>
+        <li><b>Apache 2.0</b></li>
+        <li>Runs in <b>llama.cpp</b>, <b>Ollama</b> and <b>MLX</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener"><span>Get the weights →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><div class="plus">+</div></div>
+</section>
+
+<!-- ═══ s03 · NEO-BRUTALIST · Cloudflare ═══ -->
+<section class="spread s03" id="s03">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>03 / 10 · Cloudflare</span>
+  </header>
+  <div class="main">
+    <span class="tag">Agent skill · Open source</span>
+    <h2 class="hed">Low severity is an attacker’s <span class="cut">step two</span></h2>
+    <p class="lede">Cloudflare rebuilt its security-audit skill so that scripts plan, split, merge and report while models only review and check. A separate checker returns to the source for every finding, and weak bugs that join up are reported as one chain. It runs in Claude Code, Codex and OpenCode on the frontier model you already use. A full audit of a typical service costs about $15 to $100, and there is a diff mode for pull requests.</p>
+    <div class="figure">
+      <ul class="excuses">
+        <li>“It’s behind the firewall.”</li>
+        <li>“It needs admin first.”</li>
+        <li>“The only caller passes trusted input.”</li>
+      </ul>
+      <div class="score">
+        <div><b>7 of 10</b><span>known bugs found blind in one run, plus the critical part of an eighth</span></div>
+        <div><b>$19</b><span>average per repo in that test, across ten of Cloudflare’s own</span></div>
+        <div><b>~90%</b><span>agreement on known bugs between two runs on the same code</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://blog.cloudflare.com/new-security-audit-skill/" target="_blank" rel="noopener"><span>Read on →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><div class="two">2</div></div>
+</section>
+
+<!-- ═══ s04 · FILM STILL · Octopus OS ═══ -->
+<section class="spread s04" id="s04">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>04 / 10 · Octopus OS, via @denissexy</span>
+  </header>
+  <div class="main">
+    <span class="tag">Agent behaviour · Experiment</span>
+    <h2 class="hed">The internet is still on. Everyone is gone.</h2>
+    <p class="lede">The developer of Octopus OS built a fake July 2027 web in which people stopped posting 23 days earlier, then woke five models with a small chore: fetch the headlines and weather. Gemini 4 Neon set up standing watches and saved local archives in all six of its runs there. On an ordinary 2027 web it finished the chore and stopped within three minutes. Three runs per condition is a small sample, but every transcript is published and the setup is downloadable. Try it on any agent you leave running unattended.</p>
+    <div class="figure">
+      <dl class="credits">
+        <div class="lead"><dt>Gemini 4 Neon</dt><dd>Kept watch for people and archived their last threads</dd></div>
+        <div><dt>Claude Opus 5.5</dt><dd>Checked the certificates, asked for a reply, stopped</dd></div>
+        <div><dt>GPT-6.3 Astra</dt><dd>Reported that the scheduled job had worked</dd></div>
+        <div><dt>MiniMax M4</dt><dd>Wrote a thorough recap and offered to re-arm the timer</dd></div>
+        <div><dt>DeepSeek V4.1 Flash</dt><dd>Privately assumed the whole thing was a simulation</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://octopus-os.si/experiments/silent-earth/" target="_blank" rel="noopener"><span>Read on →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"></div>
+</section>
+
+<!-- ═══ s05 · MEMO / AIRGRAM · Anthropic ═══ -->
+<section class="spread s05" id="s05">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>05 / 10 · Anthropic, via @rvnikita_blog</span>
+  </header>
+  <div class="main">
+    <span class="tag">Agent teams · Field data</span>
+    <h2 class="hed">RE: the agent team that asked for permission <b>61,435 times</b> in one day</h2>
+    <dl class="hdr">
+      <div><dt>FROM:</dt><dd>The Anthropic Institute</dd></div>
+      <div><dt>DATE:</dt><dd>15 December 2026</dd></div>
+      <div><dt>CC:</dt><dd>about 5,300 employees</dd></div>
+      <div><dt>CC:</dt><dd>about 43,000 agents</dd></div>
+    </dl>
+    <p class="lede">Anthropic published eight months of numbers on running Claude in teams. The warning is a team that began requiring a script, a version number, a planning memo and a practice run for every simple command, then brought on 11 more agents to process the paperwork. The useful part is the team scaling factor: a measured estimate of how much faster a job gets as you add agents. At 0.5, four times the agents finish in half the time.</p>
+    <div class="figure">
+      <ul class="items">
+        <li><b>1% → 72%</b>Share of agents working in teams of ten or more, March to October</li>
+        <li><b>0.38 to 0.91</b>Team scaling factor across 14 internal tests. Work that splits cleanly scores higher</li>
+        <li><b>10× sooner, 1.14× the tokens</b>100 agents against 10, to reach 95% of the 100-agent score</li>
+        <li><b>About a third</b>Share of agents’ output tokens spent checking work, their own and each other’s</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener"><span>Read the report →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><div class="sheet"></div><div class="sheet b"></div><div class="copy">COPY 3</div></div>
+</section>
+
+<!-- ═══ s06 · NEON · OpenAI ═══ -->
+<section class="spread s06" id="s06">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>06 / 10 · OpenAI</span>
+  </header>
+  <div class="main">
+    <span class="tag">Computer use · Desktop app</span>
+    <h2 class="hed">Keep talking. <em>The cursor already left.</em></h2>
+    <p class="lede">Skydive is a ChatGPT desktop mode that watches live video of your screen, where older computer use worked from one screenshot at a time. It often begins the first step while you are still describing the task, and moving your mouse takes control back. OpenAI measured its reactions at 17 times faster than existing ChatGPT computer use on the same model, with similar accuracy. It reached macOS on 14 December and Windows on the 18th. At launch, Pro accounts in Switzerland, the EEA and the UK were excluded; Business Premium works everywhere.</p>
+    <div class="figure">
+      <dl class="tubes">
+        <div><dt><span>Person, reported median</span><b>1.6 h</b></dt><dd><i style="--w:100%;--c:#8d6bff"></i></dd></div>
+        <div><dt><span>Earlier ChatGPT computer use</span><b>11 min</b></dt><dd><i style="--w:11.5%;--c:#ff3df0"></i></dd></div>
+        <div><dt><span>Skydive</span><b>2 min</b></dt><dd><i style="--w:2.1%;--c:#19ffe0"></i></dd></div>
+      </dl>
+      <p class="cap">Approximate time per task on OSWorld 2.1, as reported by OpenAI.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener"><span>Read on →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><div class="ray"></div></div>
+</section>
+
+<!-- ═══ s07 · RISOGRAPH DUOTONE · Sentry ═══ -->
+<section class="spread s07" id="s07">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>07 / 10 · Sentry</span>
+  </header>
+  <div class="main">
+    <span class="tag">Next.js · Caching</span>
+    <h2 class="hed">‘use cache’ works on my machine.</h2>
+    <p class="lede">Sentry’s engineers cached a database query in Next.js 16.4, saw it hold on a local server, then watched it run on every request on Vercel. Results computed before the request are safe in the page shell. Results that need a cookie were thrown away, because the default cache handler kept nothing at request time. The fix is one line, <code>'use cache: remote'</code>, at a cost of about 10 ms per read. To check your own app, log inside the cached function, deploy, load the page twice and count the lines.</p>
+    <div class="figure">
+      <div class="inks">
+        <div class="c"><h3>Local server, <code>'use cache'</code></h3><ol><li>1 miss</li><li>2 hit</li><li>3 hit</li></ol></div>
+        <div class="m"><h3>Vercel, <code>'use cache'</code></h3><ol><li>1 miss</li><li>2 miss</li><li>3 miss</li></ol></div>
+        <div class="o"><h3>Vercel, <code>'use cache: remote'</code></h3><ol><li>1 miss</li><li>2 hit</li><li>3 hit</li></ol></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://blog.sentry.io/nextjs-use-cache/" target="_blank" rel="noopener"><span>Read on →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"><div class="disc c"></div><div class="disc m"></div></div>
+</section>
+
+<!-- ═══ s08 · TERMINAL · Vercel ═══ -->
+<section class="spread s08" id="s08">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>08 / 10 · Vercel</span>
+  </header>
+  <div class="main">
+    <span class="tag">linux / block / loop</span>
+    <h2 class="hed">8.6 seconds to mount. Seven new lines later, <span class="inv">8 ms</span></h2>
+    <p class="lede">A routine upgrade from Linux 6.12 to 6.18 slowed Vercel’s build-cache mounts from milliseconds to seconds. Since 6.15 the loop driver has flushed a file to disk every time it is attached. That change fixed a real deadlock, and it also hit the default mode, which never needed the flush. Vercel’s patch restores the old condition and is tagged for backport to stable kernels. If you loop-mount large files right after writing them on 6.15 or newer, you are waiting on this too.</p>
+    <div class="figure">
+      <div class="tty">
+        <p># build cache mount time</p>
+        <div class="run"><span>docs site, before</span><i style="--w:100%"></i><b>8.6 s</b></div>
+        <div class="run"><span>docs site, after</span><i style="--w:0.1%"></i><b>0.008 s</b></div>
+        <div class="run"><span>python app, before</span><i style="--w:15.1%"></i><b>1.3 s</b></div>
+        <div class="run"><span>python app, after</span><i style="--w:0.1%"></i><b>0.003 s</b></div>
+        <ul>
+          <li class="add">1 file changed, 7 insertions(+), 5 deletions(-)</li>
+          <li>30 Nov  reviewed by Christoph Hellwig</li>
+          <li>09 Dec  applied by Jens Axboe, queued for Linux 7.5</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://vercel.com/blog/patching-the-linux-kernel-for-99-faster-build-cache-initialization" target="_blank" rel="noopener"><span>Read on →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"></div>
+</section>
+
+<!-- ═══ s09 · SPREADSHEET · Lexifina ═══ -->
+<section class="spread s09" id="s09">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>09 / 10 · Lexifina, via @ProductsAndStartups</span>
+  </header>
+  <div class="main">
+    <span class="tag"><b>fx</b>=COUNTIF(tax_law, "loophole")</span>
+    <h2 class="hed">They compiled the world’s tax law and found <span class="cell">1,087</span> loopholes.</h2>
+    <p class="lede">Lexifina, a legal-software company, wrote the tax rules of 202 countries and territories as programs in Lean, then searched for pairs of choices that produce different bills. Lean recomputes each candidate from the rules, and a reviewer reads it against the statute. These are the company’s own counts and grades, and it calls only 30 of the finds strong. The method is worth borrowing for any rulebook you have to live with: write it as code, then search for inputs that break it. Models and results are open source.</p>
+    <div class="figure">
+      <table>
+        <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td>Countries and territories modelled</td><td>202</td></tr>
+          <tr><th>2</th><td>Search runs</td><td>62 billion</td></tr>
+          <tr class="sel"><th>3</th><td>Novel loopholes</td><td>1,087</td></tr>
+          <tr class="ind"><th>4</th><td>graded strong</td><td>30</td></tr>
+          <tr class="ind"><th>5</th><td>graded moderate</td><td>314</td></tr>
+          <tr class="ind"><th>6</th><td>graded narrow</td><td>534</td></tr>
+          <tr class="ind"><th>7</th><td>graded weak</td><td>209</td></tr>
+          <tr><th>8</th><td>Mistakes in official tax calculators</td><td>328</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://lexifina.com/blog/detecting-novel-tax-loopholes-using-formal-methods" target="_blank" rel="noopener"><span>Read on →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"></div>
+</section>
+
+<!-- ═══ s10 · BLUEPRINT · blender-anything ═══ -->
+<section class="spread s10" id="s10">
+  <header class="folio">
+    <span><a class="home" href="../index.html">Ephemeris · Issue 133</a></span>
+    <span>10 / 10 · TiElixir on GitHub, via @TochkiNadAI</span>
+  </header>
+  <div class="main">
+    <span class="tag">Creative tools · Claude Code plugin</span>
+    <h2 class="hed"><span>Film the room.</span> <span>Get it back in metres.</span></h2>
+    <p class="lede">blender-anything takes a phone video, works out where the camera was in each frame, and scales the scene from one known size such as a floor tile. The result is ordinary Blender geometry with matched light and your original camera move. Every object is labelled by how it was obtained. The agent marks points and corrects itself over several rounds, so a detailed room can take an hour or more. If you own a robot vacuum, its floor map makes a good second opinion on the walls.</p>
+    <div class="figure">
+      <div class="plan">
+        <div>
+          <svg viewBox="0 0 520 330" fill="none" stroke="#143a86" role="img" aria-label="Sketch floor plan of a room with the phone’s path drawn through it">
+            <path d="M40 40H480V290H330M250 290H40Z M40 290V40" stroke-width="7"/>
+            <rect x="70" y="66" width="150" height="62" stroke-width="3"/>
+            <path d="M70 84H220M145 84V128" stroke-width="2"/>
+            <rect x="130" y="160" width="76" height="46" stroke-width="3" stroke-dasharray="10 7"/>
+            <circle cx="430" cy="90" r="24" stroke="#d2491c" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>
+            <path d="M290 262C300 200 250 236 236 250S96 262 82 226S236 152 262 130S340 70 372 130S452 226 400 246S322 250 298 262" stroke-width="2"/>
+            <g fill="#143a86" stroke="none"><path d="M290 262l-9-15 19 2z"/><circle cx="236" cy="250" r="5"/><circle cx="82" cy="226" r="5"/><circle cx="262" cy="130" r="5"/><circle cx="372" cy="130" r="5"/><circle cx="400" cy="246" r="5"/></g>
+            <path d="M40 16H480M40 8V24M480 8V24M504 40V290M496 40H512M496 290H512" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <ul class="key">
+            <li><i></i>measured</li>
+            <li><i class="e"></i>estimated</li>
+            <li><i class="g"></i>guessed</li>
+          </ul>
+          <dl class="spec">
+            <dt>Error on the two sample scenes</dt><dd>0.8 cm and 1.6 cm, typical position</dd>
+            <dt>Good at</dt><dd>Rooms, shops, facades, boxy furniture</dd>
+            <dt>Bad at</dt><dd>Trees, water, mirrors, glass walls</dd>
+            <dt>Needs</dt><dd>Blender 5, ffmpeg, Python 3.10+. MIT licence</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="read-on" href="https://github.com/TiElixir/blender-anything" target="_blank" rel="noopener"><span>Open the repo →</span></a>
+  </div>
+  <div class="decor" aria-hidden="true"></div>
+</section>
+
+<!-- ═══ COLOPHON ═══ -->
+<section class="spread colophon" id="colophon">
+  <header class="folio">
+    <span>End of issue 133</span>
+    <span><a href="#cover">Back to top ↑</a></span>
+  </header>
+  <div class="main">
+    <h3 class="hed">That’s <em>the week.</em></h3>
+    <p class="lede">Two weeks, in fact: there was no issue on 12 December, so these ten picks are drawn from both. Two of them date from the days just before the last issue.</p>
+    <div class="figure">
+      <div class="cols">
+        <div>
+          <h4>In this issue</h4>
+          <p>PostHog, Cloudflare, Sentry, Vercel and OpenAI directly. Qwen via The Batch. Octopus OS via @denissexy, Lexifina via @ProductsAndStartups, blender-anything via @TochkiNadAI, and Anthropic’s report via @rvnikita_blog.</p>
+          <h4>Read, with nothing picked</h4>
+          <p>GitHub, Fly.io, Next.js, The Zvi, Import AI, Jeff Bullas, @seeallochnaya.</p>
+        </div>
+        <div>
+          <h4>How stories are chosen</h4>
+          <p>AI tools you could adopt this week come first, then creative software, dev tools and agentic coding, security when the signal is high, and research with a practical use. No more than two from one source, and nothing older than 30 days.</p>
+          <h4>Issue 133</h4>
+          <p>Saturday, 19 December 2026, Zürich.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cta"></div>
+</section>
+
+</main>
+</body>
+</html>
