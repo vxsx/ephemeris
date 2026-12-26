@@ -134,6 +134,7 @@ https://blog.cloudflare.com/copy-fail-linux-vulnerability-mitigation
 https://blog.cloudflare.com/cyber-frontier-models
 https://blog.cloudflare.com/ddos-threat-report-2026-h1
 https://blog.cloudflare.com/de-tld-outage-dnssec
+https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks
 https://blog.cloudflare.com/deploy-with-void
 https://blog.cloudflare.com/dmarc-management-ga
 https://blog.cloudflare.com/dns-cache-memory-optimization-1111
@@ -204,6 +205,7 @@ https://blog.cloudflare.com/workers-cache
 https://blog.cloudflare.com/workers-module-registry-nodejs
 https://blog.cloudflare.com/workers-protected-by-access
 https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review
+https://blog.github.com/open-source/git/highlights-from-git-2-98
 https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5
 https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech
 https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni-flash-nano-banana-2-lite
@@ -237,6 +239,7 @@ https://claude.com/resources/articles/claude-meetings
 https://claude.com/resources/articles/dashboards-and-motion
 https://claude.com/resources/articles/install-as-app
 https://claude.dev/blog/automating-eval-design-and-hillclimbing
+https://claude.dev/blog/getting-the-most-out-of-opus-5-6
 https://claude.dev/blog/solving-code-review-at-anthropic
 https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access
 https://code.claude.com/docs/en/whats-new/2026-w28
@@ -245,6 +248,7 @@ https://cognition.ai/blog/frontier-code
 https://cognition.com/blog/local-fusion
 https://cognition.com/blog/swe-1-7
 https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Introducing-Rayfin-A-new-AI-first-way-to-build-deploy-and-govern/ba-p/5191676
+https://core.telegram.org/bots/serverless
 https://cursor.com/blog/cloud-agent-lessons
 https://cursor.com/blog/composer-2-5
 https://cursor.com/blog/design-mode
@@ -348,6 +352,7 @@ https://github.com/AgriciDaniel/claude-seo
 https://github.com/AMAP-ML/DreamX-World
 https://github.com/anomalyco/opencode/releases/tag/v1.17.15
 https://github.com/anthropics/claude-plugins-community
+https://github.com/anthropics/rattle
 https://github.com/Augani/openreel-video
 https://github.com/BayramAnnakov/ai-native-product-skills
 https://github.com/BayramAnnakov/ai-native-product-skills/tree/master/skills/autoresearch
@@ -466,6 +471,7 @@ https://memeburn.com/openais-chatgpt-bidi-1-brings-bidirectional-voice-mode
 https://metr.org/blog/2026-05-19-frontier-risk-report
 https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation
 https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment
+https://metr.org/blog/2026-12-22-anthropic-control-assessment
 https://mf0.ai/
 https://microsoft.com/en-us/research/articles/whimsical-strategies-break-ai-agents-generating-out-of-distribution-adversarial-strategies-at-scale
 https://microsoft.com/en-us/research/blog/memora-a-harmonic-memory-representation-balancing-abstraction-and-specificity
@@ -557,6 +563,7 @@ https://openai.com/index/model-disproves-discrete-geometry-conjecture
 https://openai.com/index/model-misalignment-reporting-framework
 https://openai.com/index/mrc-supercomputer-networking
 https://openai.com/index/navier-stokes-solution
+https://openai.com/index/next-generation-game-development
 https://openai.com/index/nextdoor
 https://openai.com/index/notion
 https://openai.com/index/open-source-codex-orchestration-symphony
@@ -577,6 +584,7 @@ https://openai.com/index/scientific-computing-agentic-ai
 https://openai.com/index/separating-signal-from-noise-coding-evaluations
 https://openai.com/index/speeding-up-agentic-workflows-with-websockets
 https://openai.com/index/strengthening-societal-resilience-with-rosalind-biodefense
+https://openai.com/index/surprising-agent-behavior-in-eim1
 https://openai.com/index/ten-advances-in-mathematics
 https://openai.com/index/testing-ads-in-chatgpt
 https://openai.com/index/the-next-evolution-of-the-agents-sdk
@@ -612,6 +620,7 @@ https://posthog.com/blog/everything-is-build-mode
 https://posthog.com/blog/how-ai-agents-behave
 https://posthog.com/blog/how-i-use-skills-for-everything
 https://posthog.com/blog/how-to-benchmark-ai-agents
+https://posthog.com/blog/influencer-marketing-in-saas
 https://posthog.com/blog/joe-os-analytics
 https://posthog.com/blog/local-flag-evals-rust
 https://posthog.com/blog/making-claude-cowork-actually-useful
@@ -771,6 +780,7 @@ https://vercel.com/blog/ai-sdk-7-1
 https://vercel.com/blog/build-knowledge-agents-without-embeddings
 https://vercel.com/blog/building-a-real-time-power-outage-map-with-next-js-on-vercel
 https://vercel.com/blog/building-a-software-factory-for-ai-sdk
+https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents
 https://vercel.com/blog/deepsecbench-evaluating-model-performance-in-finding-cybersecurity-vulnerabilities
 https://vercel.com/blog/deepseek-overtakes-google-on-volume-cost-per-token-falls
 https://vercel.com/blog/dockerfile-on-vercel
